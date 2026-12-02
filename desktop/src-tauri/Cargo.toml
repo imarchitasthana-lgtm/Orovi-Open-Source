@@ -1,0 +1,26 @@
+[package]
+name = "orovi-desktop"
+version = "0.1.0"
+description = "Orovi — a productivity workspace with cloud AI"
+edition = "2021"
+
+[lib]
+name = "orovi_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+libc = "0.2"
+
+[profile.release]
+# Keep the shipped binary lean and fast; matches Tauri defaults for
+# desktop apps.
+codegen-units = 1
+lto = true
+strip = true

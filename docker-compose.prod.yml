@@ -1,0 +1,155 @@
+# Orovi — Docker Compose Production Override
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Requires these environment variables (set via .env.prod or secrets manager):
+#   POSTGRES_URL
+#   SUPABASE_URL
+#   SUPABASE_ANON_KEY
+#   SUPABASE_SERVICE_ROLE_KEY
+#   SUPABASE_JWT_SECRET (32+ chars)
+#   HUB_JWT_SECRET (32+ chars)
+#   CLOUD_AI_API_KEY
+#   CORS_ALLOWED_ORIGINS (comma-separated, e.g. https://app.orovi.io)
+#   OTEL_EXPORTER_OTLP_ENDPOINT (production collector)
+
+services:
+  hub:
+    build:
+      context: ./hub
+      dockerfile: Dockerfile
+    container_name: orovi-hub-prod
+    restart: unless-stopped
+    environment:
+      - OROVI_ENV=production
+      - LOG_LEVEL=info
+      - HUB_HOST=0.0.0.0
+      - HUB_PORT=8000
+      # Supabase as primary store
+      - PRIMARY_STORAGE=supabase
+      # DATABASE_URL still points to local SQLite for cache/offline queue
+      - DATABASE_URL=sqlite:////app/data/orovi-cache.db
+      # Supabase (production)
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - SUPABASE_JWT_SECRET=${SUPABASE_JWT_SECRET}
+      - SUPABASE_JWT_AUDIENCE=authenticated
+      - HUB_JWT_SECRET=${HUB_JWT_SECRET}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}
+      # Cloud AI (production)
+      - CLOUD_AI_ENABLED=true
+      - CLOUD_AI_BASE_URL=${CLOUD_AI_BASE_URL:-https://openrouter.ai/api/v1}
+      - CLOUD_AI_API_KEY=${CLOUD_AI_API_KEY}
+      - CLOUD_AI_DEFAULT_MODEL=${CLOUD_AI_DEFAULT_MODEL:-nvidia/nemotron-3.5-lightning:free}
+      - AI_DISABLED=false
+      # Observability
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT}
+      - OTEL_SERVICE_NAME=orovi-hub
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment=production,service.version=${APP_VERSION:-unknown}
+    # No ports exposed directly — behind reverse proxy / load balancer
+    expose:
+      - "8000"
+    volumes:
+      - orovi-hub-data:/app/data
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+      replicas: 2
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        monitor: 30s
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    networks:
+      - orovi-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health', timeout=3).raise_for_status()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # No local Supabase in production — use hosted Supabase
+  # Migrations run via entrypoint against POSTGRES_URL
+
+  # OpenTelemetry Collector (production)
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.106.0
+    container_name: orovi-otel-prod
+    command: ["--config=/etc/otel-collector-config-prod.yaml"]
+    volumes:
+      - ./observability/otel-collector-config-prod.yaml:/etc/otel-collector-config-prod.yaml:ro
+    expose:
+      - "4317"
+      - "4318"
+      - "8888"
+    networks:
+      - orovi-network
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 512M
+
+  # Prometheus (production)
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: orovi-prometheus-prod
+    command:
+      - '--config.file=/etc/prometheus/prometheus.prod.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./observability/prometheus.prod.yml:/etc/prometheus/prometheus.prod.yml:ro
+      - prometheus-data:/prometheus
+    expose:
+      - "9090"
+    networks:
+      - orovi-network
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  # Grafana (production)
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: orovi-grafana-prod
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+    volumes:
+      - ./observability/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./observability/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - grafana-data:/var/lib/grafana
+    expose:
+      - "3000"
+    networks:
+      - orovi-network
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+
+volumes:
+  orovi-hub-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  orovi-network:
+    driver: bridge
+    external: true  # Created by infra provisioning

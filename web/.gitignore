@@ -1,0 +1,34 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Next.js
+.next
+out
+build
+dist
+.release
+
+# Tests
+coverage
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.idea
+.vscode
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts.bak
+.vercel
+.env*

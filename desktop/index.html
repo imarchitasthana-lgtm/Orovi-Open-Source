@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orovi — first run</title>
+    <link rel="icon" href="./orovi-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <img class="orb" src="./orovi-icon.svg" alt="Orovi" />
+        <h1>Orovi</h1>
+        <p class="tagline">Your day, with more clarity and less friction.</p>
+      </header>
+
+      <section class="card">
+        <h2>Ready for your day</h2>
+        <p id="status-line">Checking…</p>
+      </section>
+
+      <section class="card">
+        <h2>Your data</h2>
+        <p id="data-dir" class="muted">…</p>
+      </section>
+
+      <div id="actions" class="actions">
+        <button id="open-btn" class="primary">Start Orovi</button>
+        <button id="retry-btn" class="ghost hidden">Check connection</button>
+      </div>
+
+      <p class="footer">AI uses a cloud provider and requires an internet connection. Your prompts and allowed context are sent to that provider; memory controls are available in Orovi.</p>
+    </main>
+    <script src="./src/main.js"></script>
+  </body>
+</html>

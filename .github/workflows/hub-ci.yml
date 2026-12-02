@@ -1,0 +1,168 @@
+# Orovi Hub — CI pipeline
+# Runs on every push and PR to main. Validates code quality, types, and tests.
+
+name: Hub CI
+
+on:
+  workflow_call:
+
+env:
+  PYTHON_VERSION: "3.12"
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-type:
+    name: Lint + Typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./hub
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: hub/pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify deployment dependency lock
+        run: |
+          python -m pip install uv
+          uv lock --check
+
+      - name: Ruff lint
+        run: ruff check src tests
+
+      - name: MyPy typecheck
+        run: mypy src
+
+  test:
+    name: Tests (SQLite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./hub
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: hub/pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest
+        env:
+          OROVI_ENV: development
+          PRIMARY_STORAGE: local
+          DATABASE_URL: sqlite:///./test_orovi.db
+          SUPABASE_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters-long
+          HUB_JWT_SECRET: orovi-dev-hub-jwt-secret-do-not-use-in-production
+        run: pytest -q --tb=short
+
+  alembic:
+    name: Alembic migration check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./hub
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: orovi_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d orovi_ci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: hub/pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Create Supabase roles in scratch database
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d orovi_ci -v ON_ERROR_STOP=1 \
+            -c 'CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;'
+
+      - name: Alembic upgrade head (Postgres)
+        env:
+          OROVI_ENV: development
+          PRIMARY_STORAGE: local
+          SUPABASE_JWT_SECRET: test-ci-supabase-secret
+          ALEMBIC_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/orovi_ci
+        run: |
+          PYTHONPATH=src alembic upgrade head
+          PYTHONPATH=src alembic current
+
+      - name: Verify PostgreSQL task workflows
+        env:
+          OROVI_TEST_POSTGRES_URL: postgresql://postgres:postgres@localhost:5432/orovi_ci
+        run: pytest tests/postgres -q --tb=short
+
+      - name: Alembic check (no drift)
+        env:
+          OROVI_ENV: development
+          PRIMARY_STORAGE: local
+          SUPABASE_JWT_SECRET: test-ci-supabase-secret
+          ALEMBIC_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/orovi_ci
+        run: PYTHONPATH=src alembic check
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build hub image
+        run: docker build -t orovi-hub:test ./hub
+
+      - name: Quick smoke test
+        run: |
+          docker run --rm -d --name orovi-hub-test \
+            -e OROVI_ENV=development \
+            -e PRIMARY_STORAGE=local \
+            -e DATABASE_URL=sqlite:////app/data/orovi.db \
+            -e SUPABASE_JWT_SECRET=super-secret-jwt-token-with-at-least-32-characters-long \
+            -e HUB_JWT_SECRET=orovi-dev-hub-jwt-secret-do-not-use-in-production \
+            -p 8000:8000 \
+            orovi-hub:test
+          sleep 5
+          curl -sf http://localhost:8000/health
+          docker stop orovi-hub-test

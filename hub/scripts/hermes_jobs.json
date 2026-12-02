@@ -1,0 +1,1715 @@
+{
+  "version": 1,
+  "_readme": "Corpus for hermes_queue.py. Jobs must be small, verifiable, reversible, and file-scoped. Placeholders: {surface} {dir} {alt} {lib} {libdir}. A family is expanded once per surface (skipped when it needs a token the surface lacks). Run `python3 hub/scripts/hermes_queue.py doctor` after editing.",
+
+  "protocol": {
+    "verify_kinds": [
+      "read-back",
+      "unit-test",
+      "typecheck",
+      "lint",
+      "adversarial-probe",
+      "boundary-input",
+      "wrong-cwd",
+      "re-run-flake",
+      "security-check",
+      "doc-truth",
+      "manual-trace"
+    ],
+    "default_budget": 4,
+    "deep_budget": 6,
+    "min_evidence_chars": 20,
+    "max_attempts": 3
+  },
+
+  "guardrails": [
+    "No global/system installs (apt, rustup, global npm) and no new project dependencies without asking.",
+    "No model downloads over ~1 GB without stating size, RAM cost, and the alternative first.",
+    "No live social posts, no paid-service signups, no spending money.",
+    "No production deploys, no git push, no destructive commands, no deleting user data.",
+    "Never start or stop the user's services without asking.",
+    "Run hub commands from hub/ and vitest from web/; a wrong cwd silently lies."
+  ],
+
+  "surfaces": [
+    { "name": "dashboard",     "dir": "web/components/dashboard",     "alt": "web/lib/widgets",       "lib": "widgets" },
+    { "name": "tasks",         "dir": "web/components/task",          "alt": "web/lib/tasks",         "lib": "tasks" },
+    { "name": "goals",         "dir": "web/components/goal",          "alt": "web/lib/goals",         "lib": "goals" },
+    { "name": "journal",       "dir": "web/components/journal",        "alt": "web/lib/journal",       "lib": "journal" },
+    { "name": "knowledge",     "dir": "web/components/knowledge",      "alt": "web/lib/knowledge",     "lib": "knowledge" },
+    { "name": "calendar",      "dir": "web/components/calendar",       "alt": "web/lib/calendar",      "lib": "calendar" },
+    { "name": "analytics",     "dir": "web/components/analytics",      "alt": "web/lib/analytics",     "lib": "analytics" },
+    { "name": "automation",    "dir": "web/components/automation",     "alt": "web/lib/automation",    "lib": "automation" },
+    { "name": "notifications", "dir": "web/components/notifications",  "alt": "web/lib/notifications", "lib": "notifications" },
+    { "name": "memory",        "dir": "web/components/memory",         "alt": "web/lib/memory",        "lib": "memory" },
+    { "name": "search",        "dir": "web/components/search",         "alt": "web/lib/search",        "lib": "search" },
+    { "name": "voice",         "dir": "web/components/voice",          "alt": "web/lib/voice",         "lib": "voice" },
+    { "name": "focus",         "dir": "web/components/focus",          "alt": "web/lib/focus",         "lib": "focus" },
+    { "name": "projects",      "dir": "web/components/projects",       "alt": "web/lib/projects",      "lib": "projects" },
+    { "name": "trust",         "dir": "web/components/trust",          "alt": "web/lib/trust",         "lib": "trust" },
+    { "name": "responsive",    "dir": "web/components/responsive",     "alt": "web/lib/responsive",    "lib": "responsive" },
+    { "name": "ai",            "dir": "web/components/ai",             "alt": "web/lib/ai",            "lib": "ai" },
+    { "name": "onboarding",    "dir": "web/lib/onboarding",            "lib": "onboarding" },
+    { "name": "habits",        "dir": "web/app/(app)/habits" },
+    { "name": "reading",       "dir": "web/app/(app)/reading" },
+    { "name": "statistics",    "dir": "web/app/(app)/statistics" },
+    { "name": "capture",       "dir": "web/app/(app)/capture",         "alt": "web/components/responsive", "lib": "responsive" },
+    { "name": "support",       "dir": "web/app/(app)/support" },
+    { "name": "settings",      "dir": "web/app/(app)/settings" },
+    { "name": "inbox",         "dir": "web/app/(app)/inbox" }
+  ],
+
+  "hub_surfaces": [
+    { "name": "tasks",         "router": "tasks" },
+    { "name": "goals",         "router": "goals" },
+    { "name": "journal",       "router": "journal" },
+    { "name": "calendar",      "router": "calendar" },
+    { "name": "focus",         "router": "focus" },
+    { "name": "search",        "router": "search" },
+    { "name": "notifications", "router": "notifications" },
+    { "name": "ai",            "router": "ai" },
+    { "name": "support",       "router": "support" },
+    { "name": "waitlist",      "router": "waitlist" },
+    { "name": "widgets",       "router": "widgets" }
+  ],
+
+  "families": [
+    {
+      "id": "empty-states",
+      "title": "{surface}: loading, empty, and error states",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 25,
+      "owns": ["{dir}/**"],
+      "intent": "Every async surface in {surface} must render a skeleton while loading, a specific empty state with one next action, and an inline error that keeps the last good data on screen. Nothing may render a blank panel or a bare spinner.",
+      "acceptance": [
+        "Each async region in {dir} has loading, empty, and error renders.",
+        "The error state keeps stale data visible and offers retry.",
+        "A component test asserts all three states for at least one region."
+      ]
+    },
+    {
+      "id": "keyboard",
+      "title": "{surface}: complete keyboard path",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "owns": ["{dir}/**"],
+      "intent": "A keyboard-only user can reach, operate, and leave every interactive control in {surface} without a mouse, with a visible focus ring and a sane tab order.",
+      "acceptance": [
+        "Tab order follows visual order; no focus traps; Escape closes the innermost layer.",
+        "Focus lands somewhere sensible after a dialog or panel closes.",
+        "A test drives at least one control with keyboard events only."
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "title": "{surface}: reduced-motion compliance",
+      "pillar": "{surface}",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 15,
+      "owns": ["{dir}/**"],
+      "intent": "With prefers-reduced-motion: reduce, {surface} must drop transforms and long transitions but keep the same information flow. Animation is never the only signal.",
+      "acceptance": [
+        "No transition longer than 150ms survives reduced-motion.",
+        "Nothing is conveyed by animation alone.",
+        "A test asserts the reduced-motion branch is taken."
+      ]
+    },
+    {
+      "id": "contrast",
+      "title": "{surface}: contrast and focus-visible parity",
+      "pillar": "{surface}",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 20,
+      "owns": ["{dir}/**"],
+      "intent": "Text, borders, and status colours in {surface} meet 4.5:1 (3:1 for large text and UI boundaries) in both themes, and every interactive element shows a focus-visible ring.",
+      "acceptance": [
+        "No hardcoded hex/rgb colours; only design-system tokens.",
+        "Focus-visible styles exist on every interactive element.",
+        "The list of changed token usages is written down in the evidence."
+      ]
+    },
+    {
+      "id": "deriver-edges",
+      "title": "{surface}: edge-case hardening of derivation logic",
+      "pillar": "{surface}",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 35,
+      "needs": ["alt"],
+      "owns": ["{alt}/**"],
+      "intent": "The pure derivations behind {surface} must survive empty input, a single item, duplicate ids, out-of-order timestamps, clock skew into the future, and NaN/undefined numerics without throwing or silently inventing data.",
+      "acceptance": [
+        "Each deriver exposes __testables and gains boundary tests for the cases above.",
+        "No deriver imports another deriver.",
+        "Any changed business rule is recorded in the surface doc."
+      ]
+    },
+    {
+      "id": "offline",
+      "title": "{surface}: offline and stale-data behaviour",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "owns": ["{dir}/**"],
+      "intent": "{surface} must stay readable offline, mark data as stale with its age, and queue writes rather than losing them. Coming back online must reconcile without a full page reload.",
+      "acceptance": [
+        "Offline reads render the cached view plus a stale-age marker.",
+        "Writes made offline are queued, not dropped, and are visibly pending.",
+        "Reconnect reconciles in a test without remounting the page."
+      ]
+    },
+    {
+      "id": "copy-pass",
+      "title": "{surface}: honest, calm copy pass",
+      "pillar": "{surface}",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 20,
+      "owns": ["{dir}/**"],
+      "intent": "Rewrite the user-facing strings in {surface} so they are concrete, calm, and free of hype words (seamless, effortless, supercharge, unlock your potential). No string may promise an outcome the code cannot deliver.",
+      "acceptance": [
+        "No banned hype word remains in the surface's strings.",
+        "Every empty/error string names the next concrete action.",
+        "Copy changes are listed in the evidence, not silently bundled."
+      ]
+    },
+    {
+      "id": "source-of-truth",
+      "title": "{surface}: source-of-truth doc",
+      "pillar": "docs",
+      "priority": 2,
+      "rigor": "light",
+      "estimate_minutes": 25,
+      "owns": ["docs/{surface}/**"],
+      "intent": "Write the single starting point for the {surface} pillar — the invariants, the derivers and their inputs, the query hooks, the failure modes already paid for — matching the shape of docs/design-system and docs/voice.",
+      "acceptance": [
+        "The doc names the binding source of truth for every rule it states.",
+        "Every claim is checkable against a file path it cites.",
+        "It is linked from docs/README.md."
+      ]
+    },
+    {
+      "id": "perf",
+      "title": "{surface}: derivation caching with a regression test",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "needs": ["alt"],
+      "owns": ["{alt}/**"],
+      "intent": "Find the hottest recomputation in {surface}'s derivation path and make it cheap (memoise, precompute, or index), then prove with a benchmark-style test that repeated identical inputs do not recompute.",
+      "acceptance": [
+        "A test documents the before/after work count for identical inputs.",
+        "No behaviour changes: the existing tests pass untouched.",
+        "The optimisation is measured, never guessed."
+      ]
+    },
+    {
+      "id": "local-metrics",
+      "title": "{surface}: local-only metrics, no network",
+      "pillar": "{surface}",
+      "priority": 3,
+      "rigor": "normal",
+      "estimate_minutes": 25,
+      "needs": ["alt"],
+      "owns": ["{alt}/**"],
+      "intent": "Add the smallest useful self-knowledge metric for {surface} (counts, streaks, time-to-first-action) computed entirely on device, exposed to the UI, and never transmitted anywhere.",
+      "acceptance": [
+        "A test proves the collector makes no network call.",
+        "The metric is visible to the user, not only to developers.",
+        "The metric states its own uncertainty or window."
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "{surface}: tablet and phone audit",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "owns": ["{dir}/**"],
+      "intent": "{surface} must be usable at 360px, 768px, and 1280px: no horizontal scroll, no clipped controls, no hover-only affordances, touch targets at least 44px.",
+      "acceptance": [
+        "No hover-only path remains; every hover affordance has a touch equivalent.",
+        "Touch targets are at least 44x44 CSS px.",
+        "Findings and fixes are both listed with the breakpoint they came from."
+      ]
+    },
+    {
+      "id": "error-boundary",
+      "title": "{surface}: failure containment",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 25,
+      "owns": ["{dir}/**"],
+      "intent": "A render or fetch failure inside {surface} must not take out the shell. Catch it at the smallest sensible boundary, keep navigation alive, and show what failed plus a way forward.",
+      "acceptance": [
+        "A test forces the child to throw and asserts the boundary renders and the shell survives.",
+        "The fallback names the failing region, not a generic error.",
+        "A retry path exists that does not require a page reload."
+      ]
+    },
+    {
+      "id": "locale-safe",
+      "title": "{surface}: locale-safe dates and numbers",
+      "pillar": "{surface}",
+      "priority": 3,
+      "rigor": "normal",
+      "estimate_minutes": 20,
+      "needs": ["alt"],
+      "owns": ["{alt}/**"],
+      "intent": "Every date, duration, and number rendered for {surface} must be timezone-correct, DST-correct, and formatted through a shared helper rather than hand-built strings.",
+      "acceptance": [
+        "No hand-rolled date string concatenation remains in the surface.",
+        "A test covers a DST boundary and a cross-timezone input.",
+        "Week boundaries are computed in one place only."
+      ]
+    },
+    {
+      "id": "export",
+      "title": "{surface}: export to portable markdown",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 35,
+      "owns": ["{dir}/**"],
+      "intent": "The user must be able to take {surface}'s data out as plain markdown they own — no lock-in, no server round trip, deterministic output.",
+      "acceptance": [
+        "Export is pure and snapshot-tested against a fixed fixture.",
+        "Output is valid markdown with stable ordering.",
+        "Round-tripping the export loses no user-authored text."
+      ]
+    },
+    {
+      "id": "undo",
+      "title": "{surface}: undo for destructive actions",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "owns": ["{dir}/**"],
+      "intent": "Every destructive action in {surface} must be undoable for a short window, with the undo affordance in the toast and a keyboard shortcut. If it cannot be undone, it must ask first.",
+      "acceptance": [
+        "Each destructive path is either undoable or confirm-gated, never silent.",
+        "A test asserts undo restores the prior state exactly.",
+        "The undo window is a named constant, not a magic number."
+      ]
+    },
+    {
+      "id": "state-machine",
+      "title": "{surface}: closed-union state machine plus reducer",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 40,
+      "needs": ["alt"],
+      "owns": ["{alt}/**"],
+      "intent": "If {surface} holds any multi-step UI state, it must be a closed union of actions with a total reducer so TypeScript catches unhandled transitions. Reducer must be pure and testable without React.",
+      "acceptance": [
+        "Reducers are pure and exported; tests drive them directly.",
+        "Invalid transitions are impossible by construction or assert loudly.",
+        "Hydration is one-way and idempotent."
+      ]
+    },
+    {
+      "id": "hub-parity",
+      "title": "{name} hub router: contract parity and error honesty",
+      "pillar": "hub",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "owns": ["hub/src/orovi/presentation/api/v1/{router}.py"],
+      "intent": "The {name} router must answer with the documented status codes only, return machine-readable error codes, validate at the edge, and never leak internal exception text to the client.",
+      "acceptance": [
+        "Validation failures return a stable error code, not a stack trace.",
+        "Response models are declared, not inferred from dicts.",
+        "An integration test pins each status code the router can produce."
+      ]
+    },
+    {
+      "id": "hub-service-tests",
+      "title": "{name} hub service: honest failure and race coverage",
+      "pillar": "hub",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 35,
+      "owns": ["hub/tests/unit/test_{name}_*.py"],
+      "intent": "Prove the {name} service behaves under adversarial conditions: store unavailable, duplicate writes, partial failure mid-transaction, concurrent mutation of the same row.",
+      "acceptance": [
+        "Fake stores are used; no network or real database.",
+        "At least one concurrency or partial-failure test exists.",
+        "Each test states the behaviour it pins in its docstring."
+      ]
+    },
+    {
+      "id": "dom-tests",
+      "title": "{surface}: tests for the critical interaction path",
+      "pillar": "{surface}",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 35,
+      "owns": ["web/tests/{surface}/**"],
+      "intent": "Add tests for the one path in {surface} whose breakage would hurt most, exercising real user events rather than asserting on internals.",
+      "acceptance": [
+        "Tests use testing-library user events, not implementation details.",
+        "Deterministic fixtures come from a _factories helper.",
+        "vitest is run from web/, never the repo root."
+      ]
+    },
+    {
+      "id": "tokens",
+      "title": "{surface}: design-token compliance sweep",
+      "pillar": "{surface}",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 25,
+      "owns": ["{dir}/**"],
+      "intent": "Remove every hardcoded colour, radius, spacing, and shadow from {surface} in favour of design-system tokens, and delete any one-off styling that duplicates an existing primitive.",
+      "acceptance": [
+        "No literal colour or px value remains outside the token layer.",
+        "Primitives are imported from the components/ui barrel only.",
+        "A count of removed literals is part of the evidence."
+      ]
+    }
+  ],
+
+  "delight": [
+    {
+      "id": "one-thing",
+      "title": "One-thing mode: today's single task, full screen",
+      "surface": "dashboard",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 60,
+      "owns": ["web/components/dashboard/one-thing/**"],
+      "intent": "A distraction-free mode that shows only the single most important task, hides all chrome, and lets the user finish or defer without leaving the view. Exiting must never lose state.",
+      "acceptance": [
+        "Entry and exit are both keyboard-operable and idle-safe.",
+        "The task shown is derived from existing priority/focus logic, not a new heuristic.",
+        "Deferring records why, in one optional line."
+      ]
+    },
+    {
+      "id": "shutdown-ritual",
+      "title": "Shutdown ritual that closes the day",
+      "surface": "dashboard",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/dashboard/shutdown/**"],
+      "intent": "A short end-of-day flow: what moved, what stalled, what tomorrow's first action is. Ends with the screen going quiet so the user can actually stop.",
+      "acceptance": [
+        "Runs entirely from existing data; asks at most three questions.",
+        "Tomorrow's first action is stored where the morning plan reads it.",
+        "Skipping every question is allowed and leaves no broken state."
+      ]
+    },
+    {
+      "id": "buffer-guard",
+      "title": "Calendar buffer guard",
+      "surface": "calendar",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/calendar/buffer-guard/**"],
+      "intent": "Warn before a day becomes back-to-back, and offer to protect a 10-15 minute buffer between blocks. Must be advisory only: never silently move the user's events.",
+      "acceptance": [
+        "Detection is a pure function with boundary tests (touching, overlapping, all-day).",
+        "Any change to the calendar requires explicit confirmation.",
+        "The rule states the threshold it used."
+      ]
+    },
+    {
+      "id": "energy-forecast",
+      "title": "Energy forecast honest about its uncertainty",
+      "surface": "calendar",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 50,
+      "owns": ["web/components/calendar/energy/**"],
+      "intent": "A per-day load estimate built from existing signals (meeting density, focus blocks, task load) that always shows a range and says what it does not know.",
+      "acceptance": [
+        "Refuses to render a point estimate without a range.",
+        "States which signals it used and which were missing.",
+        "Deterministic for identical inputs."
+      ]
+    },
+    {
+      "id": "goal-health-explainer",
+      "title": "Goal health: explain why it is amber",
+      "surface": "goals",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/goal/explain/**"],
+      "intent": "When goal health drops, show the leading contributors in plain language (missed weeks, milestone slippage, no movement) with the exact inputs behind each.",
+      "acceptance": [
+        "Every reason cites the input that produced it.",
+        "No reason is shown when the data cannot support it.",
+        "A test fixes the thresholds so drift is visible."
+      ]
+    },
+    {
+      "id": "velocity-sanity",
+      "title": "Goal velocity sanity check",
+      "surface": "goals",
+      "priority": 1,
+      "rigor": "light",
+      "estimate_minutes": 30,
+      "owns": ["web/components/goal/velocity/**"],
+      "intent": "Flag physically implausible goals: remaining work divided by remaining time that no human could sustain. Framed as a question, never a judgement.",
+      "acceptance": [
+        "One pure function, boundary-tested at the implausible threshold.",
+        "Copy stays non-blaming.",
+        "The unit of velocity is in the symbol name."
+      ]
+    },
+    {
+      "id": "prompt-of-day",
+      "title": "Journal prompt of the day, generated locally",
+      "surface": "journal",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/journal/prompts/**"],
+      "intent": "One good prompt a day, chosen or written by the local model from recent entries, always skippable, never repeated within a fortnight.",
+      "acceptance": [
+        "Works offline with a deterministic fallback list.",
+        "No entry content leaves the device.",
+        "The no-repeat window is a named constant with a test."
+      ]
+    },
+    {
+      "id": "weekly-review-3q",
+      "title": "Weekly review in three questions",
+      "surface": "journal",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/journal/weekly/**"],
+      "intent": "A three-question review that produces a one-paragraph recap and one change for next week. Under five minutes of user effort.",
+      "acceptance": [
+        "Each question is answerable in one sentence.",
+        "The recap is derived, not templated boilerplate.",
+        "Abandoning mid-review keeps partial answers."
+      ]
+    },
+    {
+      "id": "resurface",
+      "title": "Knowledge: resurface an old note that fits today",
+      "surface": "knowledge",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/knowledge/resurface/**"],
+      "intent": "Once a day, surface one older note connected to what the user is working on now, with a one-line reason for why it appeared.",
+      "acceptance": [
+        "Connection is computed locally from existing links or embeddings.",
+        "Always shows why, and lets the user say not-relevant.",
+        "Dismissals persist and are respected."
+      ]
+    },
+    {
+      "id": "graph-gaps",
+      "title": "Knowledge: name the gaps in the second brain",
+      "surface": "knowledge",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/knowledge/gaps/**"],
+      "intent": "Point at concepts that are mentioned often but never explained, and offer to start the missing note. Pure local graph analysis.",
+      "acceptance": [
+        "Ranking is deterministic and boundary-tested.",
+        "Empty graph produces an honest empty state, not a crash.",
+        "Starting a note pre-fills the title only."
+      ]
+    },
+    {
+      "id": "quiet-hours",
+      "title": "Quiet hours that actually hold",
+      "surface": "notifications",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/notifications/quiet-hours/**"],
+      "intent": "A quiet window during which nothing interrupts except an explicit override allowlist, with a visible badge showing what is being held for later.",
+      "acceptance": [
+        "Window is timezone- and DST-correct.",
+        "Override list is explicit and user-visible.",
+        "Held items reappear after the window with their original timestamps."
+      ]
+    },
+    {
+      "id": "why-remember",
+      "title": "Memory: why did Orovi remember this?",
+      "surface": "memory",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/memory/why/**"],
+      "intent": "For any remembered fact, show the exact source entry, when it was learned, and how confident the system is. One click to correct or forget.",
+      "acceptance": [
+        "Every displayed memory links to a real source or shows unknown.",
+        "Confidence is shown as a band, not fake precision.",
+        "Correcting a memory updates what future prompts see."
+      ]
+    },
+    {
+      "id": "memory-decay",
+      "title": "Memory decay with visible expiry",
+      "surface": "memory",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 50,
+      "owns": ["web/components/memory/decay/**"],
+      "intent": "Stale memories fade instead of living forever: unused low-confidence facts expire, expiring is announced, and nothing user-authored is ever auto-deleted.",
+      "acceptance": [
+        "Decay is a pure function of age and use, boundary-tested.",
+        "User-authored content is exempt, provably, in a test.",
+        "Expiry is announced before it happens."
+      ]
+    },
+    {
+      "id": "voice-quick-capture",
+      "title": "Voice quick capture without opening the app",
+      "surface": "voice",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 60,
+      "owns": ["web/components/voice/quick-capture/**"],
+      "intent": "A single shortcut starts listening, transcribes locally, files the thought, and returns focus to whatever the user was doing. Fully cancellable mid-sentence.",
+      "acceptance": [
+        "Works with no network; failure paths keep the audio.",
+        "Cancelling leaves no partial record.",
+        "The transcript is editable before filing."
+      ]
+    },
+    {
+      "id": "voice-confidence",
+      "title": "Voice: say when it is unsure",
+      "surface": "voice",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 35,
+      "owns": ["web/components/voice/confidence/**"],
+      "intent": "Low-confidence transcript spans are visibly marked and editable, and the confirmation step says which words it doubted.",
+      "acceptance": [
+        "Confidence handling is a pure, tested transform.",
+        "Editing a doubted span clears its marker.",
+        "No confidence number is displayed without meaning."
+      ]
+    },
+    {
+      "id": "focus-soundscape",
+      "title": "Focus: local ambient soundscape",
+      "surface": "focus",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/focus/ambient/**"],
+      "intent": "A generated, offline ambient pad for focus sessions (WebAudio, synthesised — no audio files, no downloads) that fades out when the session ends.",
+      "acceptance": [
+        "No network request and no bundled media file.",
+        "Respects reduced motion and offers a silent override.",
+        "Stops deterministically on session end and on unmount."
+      ]
+    },
+    {
+      "id": "focus-overrun",
+      "title": "Focus: graceful overrun",
+      "surface": "focus",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 30,
+      "owns": ["web/components/focus/overrun/**"],
+      "intent": "When a session runs long, do not interrupt — show a quiet marker of how far over, and offer to extend or wrap with one keystroke.",
+      "acceptance": [
+        "No modal, no sound by default.",
+        "Overrun is recorded separately from planned time.",
+        "Extension preserves the original session record."
+      ]
+    },
+    {
+      "id": "clutter-review",
+      "title": "Tasks: the clutter review",
+      "surface": "tasks",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/task/clutter/**"],
+      "intent": "Walk the user through stale tasks one at a time — do, schedule, delegate, or drop — with a running count of what the list shrink actually bought them.",
+      "acceptance": [
+        "Only stale/undated tasks are surfaced, with the reason they were picked.",
+        "Every outcome is reversible from the same view.",
+        "The session ends with a measurable before/after count."
+      ]
+    },
+    {
+      "id": "dependency-nudge",
+      "title": "Tasks: surface blockers before they bite",
+      "surface": "tasks",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/task/blockers/**"],
+      "intent": "If a task cannot start because something else is unfinished, say so up front and offer to put the blocker on today's plan instead.",
+      "acceptance": [
+        "Blocked detection is pure and cycle-safe (a cycle must not hang).",
+        "The nudge is advisory and dismissible.",
+        "Dismissals are remembered."
+      ]
+    },
+    {
+      "id": "reading-to-habit",
+      "title": "Reading: turn reading into a habit",
+      "surface": "reading",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/reading/habits/**"],
+      "intent": "A gentle reading streak with grace days, tied to the habits surface, that counts pages or minutes rather than days opened.",
+      "acceptance": [
+        "Grace days are explicit and named in the UI.",
+        "Streak logic is pure and boundary-tested across timezones.",
+        "Missing a day never resets to zero silently."
+      ]
+    },
+    {
+      "id": "low-energy-mode",
+      "title": "Low-energy day mode",
+      "surface": "dashboard",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/dashboard/low-energy/**"],
+      "intent": "An explicit mode the user can switch on for a bad day: fewer surfaces, smaller list, no backlog guilt. Must be equally easy to switch off.",
+      "acceptance": [
+        "Hidden surfaces are listed somewhere reachable, never just gone.",
+        "Nothing is deleted or muted permanently by entering the mode.",
+        "Exiting restores the exact previous layout."
+      ]
+    },
+    {
+      "id": "compare-week",
+      "title": "Statistics: compare to last week, with error bars",
+      "surface": "statistics",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/statistics/compare/**"],
+      "intent": "Show this week against last week with the sample size visible, and refuse to draw a trend from too few data points.",
+      "acceptance": [
+        "Below the minimum sample the UI says so instead of charting.",
+        "Comparison window logic is pure and tested.",
+        "No percentage is shown without its base count."
+      ]
+    },
+    {
+      "id": "automation-gallery",
+      "title": "Automation: a gallery of recipes you can audit",
+      "surface": "automation",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 50,
+      "owns": ["web/components/automation/gallery/**"],
+      "intent": "Browse ready-made automations, each showing exactly what it will touch and what permission it needs before it can be enabled.",
+      "acceptance": [
+        "No recipe can be enabled without displaying its scope and permission.",
+        "Recipes are data, not code paths.",
+        "Every recipe is testable in a dry run."
+      ]
+    },
+    {
+      "id": "permission-diff",
+      "title": "Automation: permission diff before enabling",
+      "surface": "automation",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 45,
+      "owns": ["web/components/automation/permission-diff/**"],
+      "intent": "When an automation gains a new permission after an update, show a before/after diff and require a fresh confirmation.",
+      "acceptance": [
+        "Diff is a pure function with tests for added/removed/unchanged scopes.",
+        "Consent is versioned and re-asked only when scope actually changes.",
+        "Declining leaves the automation disabled, not partially applied."
+      ]
+    },
+    {
+      "id": "export-bundle",
+      "title": "Trust: export everything as one bundle",
+      "surface": "trust",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 60,
+      "owns": ["web/components/trust/export-bundle/**"],
+      "intent": "One action produces a complete, readable archive of the user's data (markdown plus JSON) with a manifest, so leaving is genuinely possible.",
+      "acceptance": [
+        "Manifest lists every table and the row count exported.",
+        "Export runs offline and is deterministic for identical data.",
+        "Missing tables are reported honestly rather than omitted."
+      ]
+    },
+    {
+      "id": "share-link",
+      "title": "Trust: time-boxed read-only share link",
+      "surface": "trust",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 55,
+      "requires_human": true,
+      "owns": ["web/components/trust/share/**"],
+      "intent": "A share link for a coach, mentor, or parent that is read-only, scoped to specific surfaces, and expires on its own. Privacy-sensitive: confirm the design with the human before implementing.",
+      "acceptance": [
+        "Scope and expiry are visible on the link itself.",
+        "Revocation is immediate and testable.",
+        "No write path exists through the link, proven in a test."
+      ]
+    },
+    {
+      "id": "accessibility-profile",
+      "title": "Settings: accessibility profile that persists",
+      "surface": "settings",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/settings/accessibility/**"],
+      "intent": "One place to set text scale, contrast, motion, and a dyslexia-friendly font, applied immediately across the app and remembered per user.",
+      "acceptance": [
+        "Changes apply without a reload and survive a refresh.",
+        "Preferences are honoured by at least two surfaces in tests.",
+        "Defaults are the accessible ones."
+      ]
+    },
+    {
+      "id": "airplane-banner",
+      "title": "Offline clarity: what is queued right now",
+      "surface": "responsive",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 35,
+      "owns": ["web/components/responsive/offline-queue/**"],
+      "intent": "When offline, show what is waiting to sync, in order, with an honest estimate of what may conflict when it lands.",
+      "acceptance": [
+        "Queue depth and order match the actual outbox.",
+        "Conflicting items are marked before the sync attempt.",
+        "Reconnect resolves items visibly, one by one."
+      ]
+    },
+    {
+      "id": "briefing-read-aloud",
+      "title": "Daily briefing read aloud, locally",
+      "surface": "inbox",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/inbox/read-aloud/**"],
+      "intent": "Read the morning briefing aloud using on-device speech synthesis, with pause, skip-section, and a hard stop.",
+      "acceptance": [
+        "Uses only the on-device speech API; no network.",
+        "Absent speech support degrades to a hidden control, not a broken button.",
+        "Stops deterministically when the user navigates away."
+      ]
+    },
+    {
+      "id": "ritual-streaks",
+      "title": "Habits: streaks that survive an honest miss",
+      "surface": "habits",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/components/habits/streaks/**"],
+      "intent": "Redesign streaks around consistency over a window rather than unbroken perfection, so one miss does not wipe months of effort.",
+      "acceptance": [
+        "The window and grace rules are named constants with tests.",
+        "The UI explains the rule that produced the number.",
+        "Old data migrates without losing the longest run."
+      ]
+    },
+    {
+      "id": "support-triage",
+      "title": "Support: triage that a human can trust",
+      "surface": "support",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 40,
+      "owns": ["web/components/support/triage/**"],
+      "intent": "Cluster incoming support messages by real symptom, show the evidence for each cluster, and never auto-close anything.",
+      "acceptance": [
+        "Clustering is deterministic and testable on a fixed fixture.",
+        "Every suggested action is confirmable, none automatic.",
+        "Unclustered messages stay visible."
+      ]
+    }
+  ],
+
+  "seeds": [
+    {
+      "id": "analytics-route",
+      "title": "Wire the /analytics dashboard surface",
+      "probe": { "text": "AnalyticsInsight", "expect": "present" },
+      "pillar": "analytics",
+      "priority": 0,
+      "rigor": "deep",
+      "estimate_minutes": 180,
+      "owns": ["web/app/(app)/analytics/**", "web/components/analytics/**"],
+      "intent": "The analytics derivers are healthy but the route is not composed. Build the missing dashboard surface on top of the existing derivers and hooks, with no new derivation logic.",
+      "acceptance": [
+        "The route renders real derived data, not fixtures.",
+        "Loading, empty, and error states exist.",
+        "A component test renders the composed page with a mocked query hook."
+      ]
+    },
+    {
+      "id": "outbox-dispatch-table",
+      "title": "Complete the client outbox dispatch table",
+      "probe": { "symbol": "OutboxKind", "expect": "present" },
+      "pillar": "responsive",
+      "priority": 0,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["web/lib/responsive/capture.ts"],
+      "intent": "Only dashboard.update routes through the dispatcher today; the other OutboxKind values fail as not-configured. Route every kind to a real handler, or make the failure explicit and impossible to ship.",
+      "acceptance": [
+        "Every OutboxKind has a handler or an explicit, tested refusal.",
+        "A test enumerates the union exhaustively.",
+        "Replay of a drained queue is idempotent."
+      ]
+    },
+    {
+      "id": "outbox-route-task-create",
+      "title": "Outbox endpoint: task.create",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/app/api/v1/tasks/**"],
+      "intent": "Add the route handler that the task.create outbox kind drains into, with the same validation and error codes as the hub's task endpoint.",
+      "acceptance": [
+        "Idempotency key is honoured on retry.",
+        "Failure codes match the hub contract.",
+        "A test covers duplicate delivery of the same item."
+      ]
+    },
+    {
+      "id": "outbox-route-task-update",
+      "title": "Outbox endpoint: task.update",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/app/api/v1/tasks/[id]/**"],
+      "intent": "Add the route handler that the task.update outbox kind drains into, including last-write-wins metadata for conflict reporting.",
+      "acceptance": [
+        "Stale writes are rejected with a conflict code, not silently applied.",
+        "The response echoes the server version.",
+        "A test covers an out-of-order replay."
+      ]
+    },
+    {
+      "id": "outbox-route-journal-create",
+      "title": "Outbox endpoint: journal.create",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/app/api/v1/journal/**"],
+      "intent": "Add the route handler that the journal.create outbox kind drains into. Entry text must survive a retry without duplication.",
+      "acceptance": [
+        "Duplicate delivery creates one entry, proven by test.",
+        "Entry date is taken from the original capture time, not sync time.",
+        "Validation errors are machine-readable."
+      ]
+    },
+    {
+      "id": "outbox-route-note-create",
+      "title": "Outbox endpoint: note.create",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/app/api/v1/knowledge/**"],
+      "intent": "Add the route handler that the note.create outbox kind drains into, preserving the original title and body verbatim.",
+      "acceptance": [
+        "Body text is never normalised or truncated.",
+        "Idempotent under retry.",
+        "A test pins the round trip byte-for-byte."
+      ]
+    },
+    {
+      "id": "outbox-route-goal-update",
+      "title": "Outbox endpoint: goal.update",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/app/api/v1/goals/**"],
+      "intent": "Add the route handler that the goal.update outbox kind drains into, including progress recomputation rules.",
+      "acceptance": [
+        "Progress is recomputed server-side from milestones, not trusted from the client.",
+        "Concurrent milestone updates cannot lose progress.",
+        "A test covers a replay after partial success."
+      ]
+    },
+    {
+      "id": "outbox-route-calendar-update",
+      "title": "Outbox endpoint: calendar.update",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 45,
+      "owns": ["web/app/api/v1/calendar/**"],
+      "intent": "Add the route handler that the calendar.update outbox kind drains into, with timezone-safe start/end handling.",
+      "acceptance": [
+        "Timezone is explicit in the payload and validated.",
+        "DST transitions are covered by a test.",
+        "Rejected writes report the conflicting event."
+      ]
+    },
+    {
+      "id": "syncstorage-hook",
+      "title": "One useSyncStorage hook to replace four localStorage implementations",
+      "probe": { "symbol": "useLocalStorage", "expect": "present" },
+      "pillar": "responsive",
+      "priority": 0,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["web/lib/hooks/**"],
+      "intent": "useLocalStorage, useDashboardState, useInteractionLog, and the outbox reducer each hydrate independently. Build one cross-tab-aware storage hook and migrate them, keeping each caller's existing tests green.",
+      "acceptance": [
+        "Cross-tab updates propagate through one event path.",
+        "Hydration is safe during SSR and cannot flash wrong values.",
+        "Old keys migrate without data loss, proven by test."
+      ]
+    },
+    {
+      "id": "button-polymorphic",
+      "title": "Fix the Button asChild polymorphism that poisons Pillars types",
+      "probe": { "symbol": "asChild", "expect": "present" },
+      "pillar": "design-system",
+      "priority": 0,
+      "rigor": "deep",
+      "estimate_minutes": 120,
+      "owns": ["web/components/ui/button.tsx", "web/components/ui/button.test.tsx"],
+      "intent": "Pre-existing type errors in the Pillars family inherit through Button's asChild typing. Rewrite the polymorphic props so consumers type-check without casts, without changing runtime behaviour.",
+      "acceptance": [
+        "Button asChild type-checks with a real anchor child.",
+        "Existing Button tests pass unchanged.",
+        "No consumer was silenced with an any or a ts-ignore."
+      ]
+    },
+    {
+      "id": "velocity-anchor-rename",
+      "title": "Rename the velocity anchor so the unit lives in the name",
+      "probe": { "symbol": "PROJECTS_VELOCITY_ANCHOR", "expect": "present" },
+      "pillar": "projects",
+      "priority": 0,
+      "rigor": "normal",
+      "estimate_minutes": 60,
+      "owns": ["web/lib/projects/**"],
+      "intent": "Rename PROJECTS_VELOCITY_ANCHOR to VELOCITY_HEALTHY_PER_WEEK so the next maintainer cannot reinstate the per-year/per-week landmine. Behaviour must not change.",
+      "acceptance": [
+        "No reference to the old symbol remains anywhere in the repo.",
+        "A test pins the healthy-per-week value explicitly.",
+        "The rename is recorded in the projects doc."
+      ]
+    },
+    {
+      "id": "analytics-doc",
+      "title": "Analytics pillar source-of-truth doc",
+      "pillar": "docs",
+      "priority": 1,
+      "rigor": "light",
+      "estimate_minutes": 60,
+      "owns": ["docs/analytics/**"],
+      "intent": "Analytics is the only major pillar with no source-of-truth doc. Write one that matches the shape used for voice, settings, and design-system, including the analyticsInsight type-import failure mode.",
+      "acceptance": [
+        "Every stated invariant points at a file path.",
+        "The failure modes already paid for are recorded.",
+        "It is linked from docs/README.md and the phase handbook."
+      ]
+    },
+    {
+      "id": "dashboard-usestore",
+      "title": "Move dashboard-personalized onto useDashboard()",
+      "pillar": "dashboard",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["web/app/(app)/dashboard/**"],
+      "intent": "The personalized dashboard composes three hooks inline. Route it through useDashboard() so the route stops knowing about the store, with no visual change.",
+      "acceptance": [
+        "The route imports one hook, not three.",
+        "The existing dashboard tests pass with fixtures unchanged.",
+        "Render behaviour is identical for the same store state."
+      ]
+    },
+    {
+      "id": "hub-sync-outbox",
+      "title": "Hub sync outbox processor",
+      "pillar": "sync",
+      "priority": 0,
+      "rigor": "deep",
+      "estimate_minutes": 240,
+      "owns": ["hub/src/orovi/application/sync/**", "hub/tests/unit/test_sync_outbox.py"],
+      "intent": "The hub has no outbox processor for the offline queue. Implement drain-with-acknowledgement: claim items, apply, ack, and survive a crash between apply and ack without double-applying.",
+      "acceptance": [
+        "Crash between apply and ack is covered by a test and cannot double-apply.",
+        "Ordering is preserved per entity.",
+        "Poison items are quarantined, never looped forever."
+      ]
+    },
+    {
+      "id": "hub-conflict-rules",
+      "title": "Sync conflict resolution rules",
+      "pillar": "sync",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 180,
+      "owns": ["hub/src/orovi/application/sync/resolution.py"],
+      "intent": "Define per-entity conflict rules (last-write-wins for settings, merge for append-only journals, human-decides for goals) with a pure resolver and a documented rationale.",
+      "acceptance": [
+        "Every entity type has an explicit rule; no default fallback.",
+        "The resolver is pure and table-tested.",
+        "Unresolvable conflicts produce a user-visible decision item."
+      ]
+    },
+    {
+      "id": "cache-rebuild",
+      "title": "Cache rebuild from Supabase",
+      "pillar": "sync",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["hub/src/orovi/infrastructure/storage/cache_store.py"],
+      "intent": "The local cache must be rebuildable from the primary store at any time, including after corruption, without duplicating rows or losing queued writes.",
+      "acceptance": [
+        "Rebuild is idempotent when run twice.",
+        "Queued local writes survive a rebuild.",
+        "A test corrupts the cache and proves recovery."
+      ]
+    },
+    {
+      "id": "realtime-subscriber",
+      "title": "Supabase realtime subscriber with backoff",
+      "pillar": "sync",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["hub/src/orovi/infrastructure/supabase/realtime.py"],
+      "intent": "Subscribe to primary-store changes so clients see updates without polling, with bounded exponential backoff and no duplicate event application.",
+      "acceptance": [
+        "Reconnect uses jittered backoff with a named ceiling.",
+        "Duplicate events are ignored by cursor.",
+        "Disconnect during a burst does not drop the cursor."
+      ]
+    },
+    {
+      "id": "morning-plan-quality",
+      "title": "Morning plan: make it defensible, not just plausible",
+      "pillar": "ai",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 180,
+      "owns": ["hub/src/orovi/application/ai/**"],
+      "intent": "The morning plan must be explainable: every item it proposes cites the task, goal, or calendar fact it came from, and it must refuse to plan when the inputs are too thin.",
+      "acceptance": [
+        "Every proposed item carries its evidence.",
+        "Too-thin input produces an honest refusal, not invented structure.",
+        "A fixture-based test pins the shape of the output."
+      ]
+    },
+    {
+      "id": "ai-prompt-regression",
+      "title": "Prompt regression harness for local AI",
+      "pillar": "ai",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["hub/tests/unit/test_ai_phase3.py"],
+      "intent": "Add a deterministic harness that runs a fixed set of prompts against the fake provider and asserts structure, so prompt edits cannot silently break downstream parsing.",
+      "acceptance": [
+        "No real model call in tests.",
+        "Malformed model output is handled, not assumed away.",
+        "Failures name the prompt that regressed."
+      ]
+    },
+    {
+      "id": "focus-screentime",
+      "title": "Phase 4: screen-time policies",
+      "pillar": "focus",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 240,
+      "owns": ["hub/src/orovi/infrastructure/focus/**"],
+      "intent": "Implement enforceable screen-time policies on the hub: window definitions, per-app budgets, and a state machine that reports why a block is or is not in force.",
+      "acceptance": [
+        "Policy evaluation is pure and table-tested.",
+        "Clock changes and sleep/wake cannot silently extend a block.",
+        "Every block decision is explainable after the fact."
+      ]
+    },
+    {
+      "id": "focus-unlock-requests",
+      "title": "Phase 4: unlock requests and emergency override",
+      "pillar": "focus",
+      "priority": 2,
+      "rigor": "deep",
+      "estimate_minutes": 180,
+      "owns": ["hub/src/orovi/presentation/api/v1/focus.py"],
+      "intent": "A guarded path to request more time and an emergency override that always works, is loudly logged, and cannot be used silently.",
+      "acceptance": [
+        "Emergency override is always reachable and always recorded.",
+        "Requests expire and cannot be replayed.",
+        "Tests cover replay, expiry, and denial."
+      ]
+    },
+    {
+      "id": "e2e-harness",
+      "title": "End-to-end harness for the critical journeys",
+      "pillar": "testing",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 210,
+      "owns": ["web/tests/e2e/**"],
+      "intent": "Playwright is already a dependency but unused for real journeys. Add a small harness and the three journeys that must never break: sign in, capture a task, finish a focus session.",
+      "acceptance": [
+        "Runs against a locally started server only.",
+        "Fixtures are seeded, not typed by hand into the UI.",
+        "Failure output includes a trace, not just a screenshot."
+      ]
+    },
+    {
+      "id": "systemd-template",
+      "title": "Systemd unit template for the Linux hub",
+      "pillar": "desktop",
+      "priority": 2,
+      "rigor": "light",
+      "estimate_minutes": 60,
+      "owns": ["desktop/systemd/**"],
+      "intent": "Ship a systemd unit for the hub with restart policy, env file, and hardening directives, plus install/uninstall notes. Do not install or enable anything on the user's machine.",
+      "acceptance": [
+        "No installation step is executed, only documented.",
+        "Hardening directives are explained line by line.",
+        "Restart behaviour on failure is stated explicitly."
+      ]
+    },
+    {
+      "id": "docker-compose-dev",
+      "title": "Verify the compose stack actually comes up clean",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["hub/docker-compose.yml", "hub/Dockerfile"],
+      "intent": "CI builds the hub image but nothing proves it runs with the documented env contract. Add a smoke path and fix whatever the smoke path uncovers.",
+      "acceptance": [
+        "Container starts and answers the health endpoint.",
+        "Missing required env fails loudly at boot, not at first request.",
+        "The smoke run is documented and cheap enough for CI."
+      ]
+    },
+    {
+      "id": "security-headers",
+      "title": "Security headers and CSP for the web app",
+      "pillar": "security",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 120,
+      "owns": ["web/next.config.*"],
+      "intent": "Add a real content-security-policy and the standard hardening headers, starting in report-only mode so nothing breaks silently, with the migration plan written down.",
+      "acceptance": [
+        "Report-only first, with the collected violations reviewed.",
+        "No inline script exception is added without justification.",
+        "The plan to enforce is documented with a date."
+      ]
+    },
+    {
+      "id": "security-audit-checklist",
+      "title": "Security review checklist with evidence per line",
+      "pillar": "security",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 60,
+      "owns": ["docs/Security.md"],
+      "intent": "Turn the security doc into an auditable checklist where each line names the code that satisfies it, or admits it is unimplemented.",
+      "acceptance": [
+        "Every line cites a file path or says not implemented.",
+        "No claim without a pointer.",
+        "Gaps become new jobs in this corpus."
+      ]
+    },
+    {
+      "id": "perf-budget",
+      "title": "Performance budget with a measurement script",
+      "pillar": "testing",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["web/scripts/**"],
+      "intent": "Add a local measurement script for the landing page and dashboard so performance claims are measurable rather than asserted, and record a baseline.",
+      "acceptance": [
+        "Runs locally and prints a stable number.",
+        "Baseline recorded in the doc next to the measurement recipe.",
+        "No external service or paid tool is required."
+      ]
+    },
+    {
+      "id": "landing-a11y",
+      "title": "Landing page accessibility and honesty pass",
+      "pillar": "marketing",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 60,
+      "owns": ["web/components/landing/**", "web/components/marketing/**"],
+      "intent": "The landing page must be accessible (headings, contrast, focus, reduced motion) and claim only what the product does today.",
+      "acceptance": [
+        "Heading order is semantic and unbroken.",
+        "Every product claim maps to a shipped surface.",
+        "Reduced-motion and no-JS degradation are both sane."
+      ]
+    },
+    {
+      "id": "onboarding-resumable",
+      "title": "Onboarding that can be abandoned and resumed",
+      "pillar": "onboarding",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["web/lib/onboarding/**"],
+      "intent": "A user who quits halfway must be able to come back and continue rather than restart, with their answers preserved and clearly editable.",
+      "acceptance": [
+        "Partial progress is persisted and versioned.",
+        "Resuming never re-asks a question already answered.",
+        "A test covers resume after a full reload."
+      ]
+    },
+    {
+      "id": "journal-race-hardening",
+      "title": "Journal: harden the known race conditions",
+      "pillar": "journal",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 120,
+      "owns": ["hub/tests/unit/test_journal_races.py"],
+      "intent": "Journal races have already been paid for once. Extend that coverage to the extraction pipeline and to two-device capture, so the fix cannot regress.",
+      "acceptance": [
+        "Concurrent capture of the same entry is covered.",
+        "Extraction enqueued twice yields one extraction.",
+        "Each test names the race it pins."
+      ]
+    },
+    {
+      "id": "widgets-contract",
+      "title": "Dashboard widget contract and validator",
+      "pillar": "hub",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["hub/src/orovi/presentation/api/v1/widgets.py"],
+      "intent": "Widgets can be composed from client data. Add a validation contract on the hub so a malformed widget definition is rejected with a precise message instead of rendering an empty box.",
+      "acceptance": [
+        "Unknown widget kinds are rejected with a code, not a 500.",
+        "The contract is a single source used by both sides.",
+        "A test enumerates every known kind."
+      ]
+    },
+    {
+      "id": "health-deep",
+      "title": "Deep health check that tells the truth about dependencies",
+      "pillar": "hub",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 75,
+      "owns": ["hub/src/orovi/presentation/api/v1/health.py"],
+      "intent": "Distinguish liveness from readiness, report each dependency separately (primary store, cache, local model), and never report healthy while a required dependency is down.",
+      "acceptance": [
+        "Liveness stays cheap; readiness checks dependencies.",
+        "Degraded is a distinct state from healthy and down.",
+        "A test forces each dependency to fail in turn."
+      ]
+    },
+    {
+      "id": "settings-source-of-truth",
+      "title": "Settings: keep the source-of-truth doc honest",
+      "pillar": "docs",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 45,
+      "owns": ["docs/settings/**"],
+      "intent": "Re-read the settings source-of-truth doc against the code and correct every claim that has drifted, rather than adding more prose.",
+      "acceptance": [
+        "Every corrected claim lists what the code actually does.",
+        "Anything removed is noted in the evidence.",
+        "No new section is added without a code pointer."
+      ]
+    },
+    {
+      "id": "offline-banner-truth",
+      "title": "Offline banner that matches the real queue",
+      "pillar": "responsive",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 30,
+      "owns": ["web/components/ui/offline-banner.tsx"],
+      "intent": "The offline banner must report the actual outbox depth and the oldest queued item's age, instead of a generic message.",
+      "acceptance": [
+        "The count comes from the outbox, not a guess.",
+        "Zero queued items do not render a scary banner.",
+        "A test pins the copy for each case."
+      ]
+    },
+    {
+      "id": "capture-fidelity",
+      "title": "Capture: never lose a thought",
+      "pillar": "capture",
+      "priority": 0,
+      "rigor": "deep",
+      "estimate_minutes": 120,
+      "owns": ["web/lib/responsive/capture.ts", "web/components/responsive/**"],
+      "intent": "A capture made while the app is closing, offline, or mid-navigation must survive. Prove it with a test that kills the tab at the worst moment.",
+      "acceptance": [
+        "Capture is persisted before any network attempt.",
+        "Reload restores pending captures in order.",
+        "A test simulates teardown between persist and send."
+      ]
+    },
+    {
+      "id": "trust-delete-complete",
+      "title": "Delete must actually delete everything",
+      "pillar": "trust",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["web/lib/trust/**", "web/components/trust/**"],
+      "intent": "An account deletion must remove every derived artefact (cache, embeddings, outbox, analytics) and prove it with a checklist that lists each store and its outcome.",
+      "acceptance": [
+        "Every store is named with a delete result.",
+        "Deletion is verifiable, not assumed.",
+        "Partial deletion surfaces an honest error rather than reporting success."
+      ]
+    },
+    {
+      "id": "search-ranking",
+      "title": "Search: rank by usefulness, not by recency alone",
+      "pillar": "search",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["web/lib/search/**"],
+      "intent": "Tune the local ranking so a pinned or frequently used item outranks a fresh irrelevant one, with a deterministic, testable scoring function.",
+      "acceptance": [
+        "Scoring is one pure function with a table test.",
+        "Ties break deterministically.",
+        "The empty-query path is unchanged."
+      ]
+    },
+    {
+      "id": "voice-intents-coverage",
+      "title": "Voice: cover every intent and the unknown intent",
+      "pillar": "voice",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["web/lib/voice/**"],
+      "intent": "Every declared intent must have a handler and a confirmation path, and an unrecognised phrase must fail helpfully rather than doing nothing.",
+      "acceptance": [
+        "The intent union is exhaustively handled (compiler-enforced).",
+        "Unknown intents ask one clarifying question.",
+        "Confirmation exists for every destructive intent."
+      ]
+    },
+    {
+      "id": "projects-risk-radar",
+      "title": "Projects: a risk radar that shows its reasoning",
+      "pillar": "projects",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["web/components/projects/risk/**"],
+      "intent": "Rank projects by risk of slipping, with the two or three signals behind each ranking shown inline, and no ranking when the data is too thin.",
+      "acceptance": [
+        "Each score lists its contributing signals.",
+        "Thin data yields no ranking, with a reason.",
+        "Deterministic ordering for equal scores."
+      ]
+    },
+    {
+      "id": "notifications-dedupe",
+      "title": "Notifications: deduplicate without losing the signal",
+      "pillar": "notifications",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["web/lib/notifications/**"],
+      "intent": "Collapse duplicate notifications into one entry that shows the count and the latest detail, without discarding any individual occurrence from the record.",
+      "acceptance": [
+        "Collapse is a pure function with tests for ordering and ties.",
+        "Expanding a collapsed group shows every occurrence.",
+        "Unread state survives collapsing."
+      ]
+    },
+    {
+      "id": "calendar-timezone-audit",
+      "title": "Calendar: timezone and DST audit",
+      "pillar": "calendar",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 120,
+      "owns": ["web/lib/calendar/**"],
+      "intent": "Audit every date computation in the calendar for timezone and DST correctness, fix what is wrong, and pin each fix with a test using a fixed clock.",
+      "acceptance": [
+        "Tests inject a clock; none depend on the machine timezone.",
+        "The DST spring-forward and fall-back days are covered.",
+        "All-day events are never shifted across a day boundary."
+      ]
+    },
+    {
+      "id": "tasks-recurrence",
+      "title": "Tasks: recurring tasks without double-materialising",
+      "pillar": "tasks",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["hub/src/orovi/application/services/task_service.py"],
+      "intent": "Recurring tasks must generate exactly one instance per period, even if the generator runs twice, and must never resurrect a deleted instance.",
+      "acceptance": [
+        "Two generator runs produce one instance (test).",
+        "Deleted instances stay deleted.",
+        "The recurrence rule is stored, not inferred from the last instance."
+      ]
+    },
+    {
+      "id": "goals-progress-rules",
+      "title": "Goals: one authority for progress",
+      "pillar": "goals",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 120,
+      "owns": ["hub/src/orovi/application/services/goal_service.py"],
+      "intent": "Progress is computed in several places today. Establish one authority with explicit rounding, clamping, and milestone weighting, and make the rest read from it.",
+      "acceptance": [
+        "One function computes progress; all callers use it.",
+        "Rounding and clamping are boundary-tested.",
+        "A milestone deletion cannot push progress above 100 or below 0."
+      ]
+    },
+    {
+      "id": "journal-extraction-honesty",
+      "title": "Journal extraction that admits when it found nothing",
+      "pillar": "journal",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["hub/src/orovi/application/journal/extraction_pipeline.py"],
+      "intent": "Extraction must return an explicit empty result with a reason when it finds nothing, rather than manufacturing a low-confidence task from noise.",
+      "acceptance": [
+        "Below-threshold output returns empty plus a reason.",
+        "No extraction creates a task without a source span.",
+        "Tests pin the threshold behaviour."
+      ]
+    },
+    {
+      "id": "memory-transparency",
+      "title": "Memory: every fact traceable to its source",
+      "pillar": "memory",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["hub/src/orovi/application/ai/memory_service.py"],
+      "intent": "Every stored memory must carry the entry it came from and a confidence, and the service must refuse to store a memory it cannot source.",
+      "acceptance": [
+        "Unsourced writes are rejected.",
+        "Reading a memory returns its provenance.",
+        "Deleting the source entry is handled explicitly, not silently."
+      ]
+    },
+    {
+      "id": "search-semantic-offline",
+      "title": "Semantic search that works with no network",
+      "pillar": "search",
+      "priority": 1,
+      "rigor": "deep",
+      "estimate_minutes": 150,
+      "owns": ["hub/src/orovi/application/search/search_service.py"],
+      "intent": "Semantic search must degrade to keyword search locally when embeddings are unavailable, and say which mode answered the query.",
+      "acceptance": [
+        "The fallback path is tested with embeddings disabled.",
+        "The response names the mode used.",
+        "No query returns an empty page with no explanation."
+      ]
+    },
+    {
+      "id": "settings-export-import",
+      "title": "Settings: export and import without silent loss",
+      "pillar": "settings",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["web/app/(app)/settings/**"],
+      "intent": "Users can export their settings and restore them; an unknown or newer key must be reported rather than dropped.",
+      "acceptance": [
+        "Round trip is lossless for the current schema (test).",
+        "Unknown keys are reported in the UI.",
+        "Import is atomic: all or nothing."
+      ]
+    },
+    {
+      "id": "reading-progress-truth",
+      "title": "Reading progress that matches reality",
+      "pillar": "reading",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["web/app/(app)/reading/**"],
+      "intent": "Progress must never exceed 100% or run backwards when pages are edited; recompute from the current position rather than accumulating deltas.",
+      "acceptance": [
+        "Clamping is explicit and tested.",
+        "Editing a document does not inflate progress.",
+        "Finished items stay finished."
+      ]
+    },
+    {
+      "id": "statistics-sample-size",
+      "title": "Statistics: never chart a trend from too little data",
+      "pillar": "statistics",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["web/app/(app)/statistics/**"],
+      "intent": "Every chart must declare its sample size and refuse to show a trend line below the minimum, with the missing-data reason visible.",
+      "acceptance": [
+        "Minimum sample is a named constant with a test.",
+        "Below-threshold charts render an explanation, not an empty frame.",
+        "No percentage appears without its base."
+      ]
+    },
+    {
+      "id": "tui-parity",
+      "title": "CLI/TUI parity for the three most-used flows",
+      "pillar": "cli",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["hub/scripts/orovi_cli.py", "hub/scripts/orovi_tui.py"],
+      "intent": "The CLI and TUI should cover capture, today's plan, and focus start, with identical output, so the user can work without the web app.",
+      "acceptance": [
+        "Shared rendering, not duplicated logic.",
+        "Works with no network; failures are readable, not tracebacks.",
+        "A test drives the CLI entry point end to end."
+      ]
+    },
+    {
+      "id": "support-inbox-priority",
+      "title": "Support inbox: priority that explains itself",
+      "pillar": "support",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["hub/src/orovi/application/support/support_service.py"],
+      "intent": "Order support messages by impact with the contributing signals shown, and never mark something urgent without saying why.",
+      "acceptance": [
+        "Priority is pure and tested on a fixed fixture.",
+        "The reason is returned with the priority.",
+        "Equal priorities order deterministically by arrival."
+      ]
+    },
+    {
+      "id": "email-deliverability",
+      "title": "Waitlist email deliverability and failure honesty",
+      "pillar": "marketing",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["hub/src/orovi/application/waitlist/**"],
+      "intent": "A waitlist signup must never silently fail: delivery problems are recorded, retried with bounds, and surfaced to the operator.",
+      "acceptance": [
+        "Failures are persisted with the reason and retry count.",
+        "No retry loops forever.",
+        "A test covers provider outage."
+      ]
+    },
+    {
+      "id": "metrics-no-pii",
+      "title": "Prove local metrics carry no PII",
+      "pillar": "security",
+      "priority": 1,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["hub/src/orovi/infrastructure/monitoring/**"],
+      "intent": "Audit every metric, log line, and trace attribute for personal data and add a test that fails when a forbidden field appears.",
+      "acceptance": [
+        "A denylist test covers email, tokens, entry text, and free-text fields.",
+        "Structured logging never dumps an exception object with payloads.",
+        "The audit's findings are written into the security doc."
+      ]
+    },
+    {
+      "id": "a11y-test-harness",
+      "title": "Automated accessibility harness for the app shell",
+      "pillar": "testing",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["web/tests/a11y/**"],
+      "intent": "Add a local, dependency-light accessibility check over the main shell routes so contrast and labelling regressions are caught in CI rather than by hand.",
+      "acceptance": [
+        "Runs from web/ in the existing vitest setup.",
+        "Any new dependency is justified in the evidence, or the check is hand-rolled.",
+        "Failures name the element and the rule."
+      ]
+    },
+    {
+      "id": "desktop-first-run",
+      "title": "Desktop: first-run must be honest about the wait",
+      "pillar": "desktop",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 120,
+      "owns": ["desktop/index.html", "desktop/src/main.js"],
+      "intent": "The first-run bootstrap shows real progress for the model download and hub start-up, with a cancel path and an honest size/time estimate. Do not trigger a download to test this.",
+      "acceptance": [
+        "Progress reflects real bytes, not a fake animation.",
+        "Cancel leaves the machine clean, with no partial model kept.",
+        "Testing uses a stubbed downloader."
+      ]
+    },
+    {
+      "id": "docs-index-truth",
+      "title": "Docs index that matches the tree",
+      "pillar": "docs",
+      "priority": 3,
+      "rigor": "light",
+      "estimate_minutes": 60,
+      "owns": ["docs/README.md"],
+      "intent": "Reconcile docs/README.md with the actual directory tree: every doc linked, every link resolving, no orphans and no dead paths.",
+      "acceptance": [
+        "Every link in the index resolves to a file that exists.",
+        "Every top-level doc under docs/ is linked.",
+        "The phase handbook's open-work list is either done or filed as a job here."
+      ]
+    },
+    {
+      "id": "phase-handbook-refresh",
+      "title": "Refresh the phase handbook against code reality",
+      "pillar": "docs",
+      "priority": 2,
+      "rigor": "normal",
+      "estimate_minutes": 90,
+      "owns": ["docs/PHASE-HANDBOOK.md"],
+      "intent": "The handbook's status table and open-work list have drifted (roadmap items are already shipped, new pillars exist). Reconcile it against the code and re-rank open work by leverage.",
+      "acceptance": [
+        "Every status claim is checkable against a path.",
+        "Completed items are marked done with evidence, not deleted.",
+        "Newly discovered work is filed into this corpus."
+      ]
+    }
+  ]
+}

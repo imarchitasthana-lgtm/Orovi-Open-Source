@@ -1,0 +1,17 @@
+[Unit]
+Description=Orovi Hub API
+After=network.target
+
+[Service]
+Type=simple
+User=orovi
+Group=orovi
+WorkingDirectory=/opt/orovi-hub
+Environment="PATH=/opt/orovi-hub/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+EnvironmentFile=/opt/orovi-hub/.env
+ExecStart=/opt/orovi-hub/.venv/bin/uvicorn orovi.main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

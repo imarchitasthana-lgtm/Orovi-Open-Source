@@ -1,0 +1,42 @@
+# Local image model for the hub — fits the Orovi brand story
+# ("everything runs on your hardware").
+#
+# KoboldCpp (llama.cpp-based) serves SD-Turbo (the distilled SD 1.5,
+# ~2 GB quantized) on CPU — a genuinely small model: ~2.7 GB on disk,
+# ~4 GB RAM while generating, ~15-60 s per image on 14 cores. It exposes
+# the OpenAI-compatible /v1/images/generations endpoint used by
+# scripts/generate_launch_images.py.
+#
+# Usage:
+#   bash scripts/fetch_sd_models.sh          # one-time model download
+#   docker compose -f docker-compose.images.yml up -d
+#   curl http://127.0.0.1:5002/v1/models
+#   .venv/bin/python -m scripts.generate_launch_images
+#
+# Models live in hub/models/sd/:
+#   sd_turbo-f16-q8_0.gguf               — SD-Turbo UNet (GGUF q8, ~1.9 GB)
+#   clip_l_fp16.safetensors              — CLIP-L text encoder (fp16, ~0.6 GB)
+#   vae_fp16.safetensors                 — VAE decoder (fp16, ~0.2 GB)
+services:
+  imagegen:
+    image: koboldai/koboldcpp:latest
+    container_name: orovi-flux
+    ports:
+      - "5002:5001"
+    volumes:
+      - ./models/sd:/models
+    environment:
+      # The official image is built for GPU-rental clouds and wants to set
+      # up a cloudflare tunnel by default — disable it for local use.
+      KCPP_DONT_TUNNEL: "true"
+      # Image model only (no text LLM) → koboldcpp runs in image-gen mode.
+      KCPP_IMGMODEL: /models/sd_turbo-f16-q8_0.gguf
+      # SD needs its CLIP text encoder and VAE; force CPU everywhere
+      # and pin the thread count to the dev box's 14 cores.
+      KCPP_ARGS: >-
+        --sdclip1 /models/clip_l_fp16.safetensors
+        --sdvae /models/vae_fp16.safetensors
+        --host 0.0.0.0 --port 5001
+        --sdthreads 14
+        --sdclipdevice CPU --sdmaingpu CPU --sdvaedevice CPU
+    restart: unless-stopped

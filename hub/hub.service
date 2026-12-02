@@ -1,0 +1,62 @@
+# Orovi Hub — systemd service template
+# Install: sudo cp hub.service /etc/systemd/system/orovi-hub.service
+# Enable:  sudo systemctl enable --now orovi-hub
+#
+# The service runs as a dedicated 'orovi' user. Create it first:
+#   sudo useradd -r -s /sbin/nologin -d /opt/orovi -m orovi
+#
+# The .env file must be at /opt/orovi/.env (or set EnvironmentFile below).
+# Logs: journalctl -u orovi-hub -f
+
+[Unit]
+Description=Orovi Hub — Personal Life OS API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=orovi
+Group=orovi
+WorkingDirectory=/opt/orovi
+Environment=PATH=/opt/orovi/venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=OROVI_ENV=production
+# Load the rest from .env — keeps secrets out of this unit file
+EnvironmentFile=-/opt/orovi/.env
+
+# The hub virtualenv must exist at /opt/orovi/venv
+# Create it once: python3.12 -m venv /opt/orovi/venv && /opt/orovi/venv/bin/pip install -e /opt/orovi
+ExecStart=/opt/orovi/venv/bin/python -m uvicorn orovi.main:app --host 0.0.0.0 --port 8000
+
+# Restart policy
+Restart=on-failure
+RestartSec=5
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/orovi
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# Resource limits (tune for your hardware)
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=orovi-hub
+
+[Install]
+WantedBy=multi-user.target

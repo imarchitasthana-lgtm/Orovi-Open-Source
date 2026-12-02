@@ -1,0 +1,409 @@
+{
+  "version": "2026-10-03",
+  "updatedAt": "October 3, 2026",
+  "effectiveDate": "October 3, 2026",
+  "operatorName": "Orovi",
+  "operatorLocation": "Kentucky, USA",
+  "contactEmail": "orovilife@gmail.com",
+  "policies": [
+    {
+      "slug": "terms-of-service",
+      "title": "Terms of Service",
+      "summary": "Terms for Orovi accounts, personal productivity features, and optional cloud AI.",
+      "sections": [
+        {
+          "title": "1. Operator and agreement",
+          "paragraphs": [
+            "These terms govern the Orovi service operated under the Orovi name in Kentucky, USA. Creating an account requires affirmative agreement to these terms and acknowledgement of the Privacy Policy."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Eligibility and account security",
+          "paragraphs": [
+            "Orovi is intended for people aged 18 or older who can enter a binding agreement under the law where they live. Do not register if you do not meet these requirements. Keep your credentials secure, provide accurate account details, and report suspected unauthorized access. An account is for your own use unless a supported sharing feature expressly permits otherwise."
+          ],
+          "items": []
+        },
+        {
+          "title": "3. Service and beta availability",
+          "paragraphs": [
+            "Orovi provides planning, journaling, tasks, goals, reading, focus, and related features. Beta features may be incomplete, change, or become unavailable. Keep separate copies of important information. We do not promise uninterrupted access, particular results, a release date, or that a planned feature will ship."
+          ],
+          "items": []
+        },
+        {
+          "title": "4. Your content and our permission to process it",
+          "paragraphs": [
+            "You retain your rights in content you create or import. You give the operator a limited, non-exclusive permission to store, copy, transmit, and process that content only as needed to provide the features you use, maintain security, and meet legal obligations, as described in the Privacy Policy. This includes transmission to service providers where necessary for a requested feature. You must have the rights and permissions needed to submit content, including other people’s information. AI output may be similar to output received by others, and copyright protection is not guaranteed."
+          ],
+          "items": []
+        },
+        {
+          "title": "5. AI and professional advice",
+          "paragraphs": [
+            "AI output can be incorrect, incomplete, biased, or unsuitable. Review outputs and proposed actions before relying on them or authorizing changes to connected services. Orovi is a productivity tool and does not provide medical, mental health, legal, financial, or other regulated professional advice. It is not an emergency service or a substitute for a qualified professional. Cloud AI sends your messages and selected context to external providers; memory settings do not make processing local.",
+            "Hosted Orovi stores account information and workspace content, including personal journals and chats, using cloud services. When you request AI assistance, your messages and selected workspace context leave Orovi and are transmitted to the selected API provider, which may route them to another model provider. Using your own API key does not keep that processing on your device.",
+            "After transmission, Orovi cannot inspect or access the provider’s internal copies, logs, training systems, or downstream processing. Orovi cannot directly erase those copies or guarantee their retention, security, recovery, or deletion. We may still hold and access the copies saved in Orovi’s own systems for the purposes described in this policy. Sending data to a provider does not mean Orovi loses access to its own stored records.",
+            "API and model providers may retain your inputs and outputs and use them to train, fine-tune, evaluate, or improve models where their terms, account settings, and applicable law permit. Provider practices differ; some prohibit training or offer retention controls. Orovi does not promise that every provider avoids training or offers zero retention. Review the selected provider’s policies and settings before sending sensitive journal entries, chats, or other information."
+          ],
+          "items": []
+        },
+        {
+          "title": "5A. Possible sale of user data",
+          "paragraphs": [
+            "Orovi may sell user data in the future. This possibility includes identifiable account and profile information, personal journal entries, AI conversations, tasks, goals, habits, reading notes, calendar and focus activity, attachments, and other workspace content; it is not limited to anonymous statistics. Journals and chats may contain highly sensitive personal information. This release does not implement a user-data sale program, and this notice does not state that a sale is currently occurring.",
+            "Before beginning any such sale, Orovi will explain the specific data, purposes, recipient categories, and available choices, obtain any permission required for sensitive data or other protected information, and honor applicable opt-out and deletion rights. Agreement to these Terms or acknowledgement of this Privacy Policy is not, by itself, consent to sell personal or sensitive information. You can record a do-not-sell-or-share preference in Privacy settings or contact orovilife@gmail.com. A preference allowing possible sales does not itself authorize a sale. Changes will not retroactively override the privacy commitments under which existing data was collected."
+          ],
+          "items": []
+        },
+        {
+          "title": "6. Acceptable use and intellectual property",
+          "paragraphs": [
+            "Use Orovi lawfully and follow the Acceptable Use Policy. Do not access another person’s account, bypass access controls, introduce malware, infringe rights, or disrupt the service. The software, branding, and operator-provided materials remain owned by their respective rights holders. These terms do not override an applicable open-source license or statutory rights to interoperability or other permitted uses."
+          ],
+          "items": []
+        },
+        {
+          "title": "7. Third-party services",
+          "paragraphs": [
+            "Optional integrations, app stores, hosting, authentication, and AI services may have separate terms. Linking a service authorizes the access disclosed in that connection flow. Review its permissions before connecting and revoke access through that provider when needed. Disconnecting or deleting data in Orovi does not automatically delete independent copies held by other services."
+          ],
+          "items": []
+        },
+        {
+          "title": "8. Free service, optional support, and future paid offers",
+          "paragraphs": [
+            "Orovi is currently free. You may choose to contribute US$7 to support the project. A support contribution is optional and is not required to create or use a free account. It does not purchase equity, guaranteed features, priority access, or a subscription. Orovi does not represent the contribution as a tax-deductible charitable donation. The payment provider, whether the payment is one-time or recurring, any fees, and the refund terms must be clearly shown before you authorize payment. No recurring charge is authorized by signing up or by these terms.",
+            "Contact orovilife@gmail.com about accidental or unauthorized support payments or refund requests. Refunds are subject to applicable law and the payment terms shown before payment; these terms do not impose a blanket no-refund rule. Joining a waitlist does not authorize a charge. Any future paid service must disclose its price, taxes, billing interval, renewal, cancellation, and applicable refund or withdrawal rights and obtain express authorization. Existing referral or promotional entitlements remain subject to the specific offer shown when earned."
+          ],
+          "items": []
+        },
+        {
+          "title": "9. Suspension, data deletion, and account closure",
+          "paragraphs": [
+            "You may stop using Orovi at any time. Supported workspace data can be deleted through the app. Full account closure currently requires a request to the operator; deleting workspace data does not remove the authentication account. See the Account Deletion Policy. We may restrict access for a breach of these terms, security threats, legal requirements, or discontinuation of the service. Where practical and lawful, we will provide notice and a reasonable opportunity to export supported data. Retention exceptions are described in the Privacy Policy."
+          ],
+          "items": []
+        },
+        {
+          "title": "10. Warranties and liability",
+          "paragraphs": [
+            "To the extent permitted by applicable law, beta services are provided as available without additional warranties of availability, accuracy, or fitness for a particular purpose. To that same extent, the operator is not liable for indirect or consequential losses, and aggregate liability arising from the service is limited to the greater of US$100 or the fees you paid the operator for Orovi in the twelve months before the event giving rise to the claim. These exclusions and limits do not apply where prohibited, including liability that cannot lawfully be excluded, fraud, wilful misconduct, or mandatory consumer protections."
+          ],
+          "items": []
+        },
+        {
+          "title": "11. Changes, disputes, and your legal rights",
+          "paragraphs": [
+            "Kentucky law governs these terms to the extent permitted by applicable law, without overriding mandatory protections in your place of residence. These terms do not impose exclusive Kentucky venue, require arbitration, or waive class actions. Contact orovilife@gmail.com first if you have a concern."
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "summary": "What Orovi collects, why it processes information, who receives it, and how to request help.",
+      "sections": [
+        {
+          "title": "1. Scope and operator",
+          "paragraphs": [
+            "This notice covers Orovi’s website, waitlist, hosted workspace, and supported desktop features. Orovi operates under the Orovi name in Kentucky, USA. Self-hosted deployments and independently connected services may have different operators and their own notices. Contact orovilife@gmail.com for privacy requests."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Information collected",
+          "paragraphs": [
+            "Information comes from what you provide, your use of the service, and services you choose to connect."
+          ],
+          "items": [
+            "Account and authentication information: email address, profile details, account identifiers, session tokens, signup agreement acknowledgements, and credentials handled by the authentication service.",
+            "Workspace content: journals, tasks, projects, goals, habits, reading notes, focus activity, calendar information, attachments, and other records you create or import.",
+            "AI information: prompts, replies, conversation history, selected context, saved memories, and AI or privacy preferences.",
+            "Waitlist information: email, optional name, colour vote, referral identifiers, signup timing, and any promotional entitlement associated with the signup.",
+            "Support and technical information: messages and diagnostics you submit; network information such as IP addresses used for abuse prevention; and request/error records generated by hosting and backend services.",
+            "Device storage and permissions: cached records, session information, settings, and voice transcripts where enabled. Browser or operating-system speech recognition may use its own provider; a local preference is not a guarantee of on-device processing. Connected integrations may supply health or activity information if you choose to use them.",
+            "Optional support payments: a payment provider may collect billing details and return a transaction identifier, amount, status, and payer contact information. The payment provider’s own privacy notice explains its handling of billing details. Orovi does not currently provide an in-app payment checkout."
+          ]
+        },
+        {
+          "title": "3. Purposes and applicable legal bases",
+          "paragraphs": [
+            "We process account and workspace information to provide the features you request, authenticate users, save and synchronize data, and generate requested AI responses. We use technical information to operate, secure, troubleshoot, and prevent abuse of the service; support messages to answer requests; and waitlist information to manage access, colour votes, referrals, and requested early-access emails. Optional support-payment information is used to administer the contribution, resolve payment questions, and meet applicable accounting obligations.",
+            "Where European or UK data protection law applies, the intended bases are performance of the service contract for necessary service processing; legitimate interests in operating and securing the service where those interests are not overridden by your rights; consent for optional processing where required; and compliance with legal obligations. Additional conditions may be necessary for sensitive health information. Contact Orovi with questions about the basis for processing your information."
+          ],
+          "items": []
+        },
+        {
+          "title": "4. Cloud AI and memory",
+          "paragraphs": [
+            "Hosted Orovi stores account information and workspace content, including personal journals and chats, using cloud services. When you request AI assistance, your messages and selected workspace context leave Orovi and are transmitted to the selected API provider, which may route them to another model provider. Using your own API key does not keep that processing on your device.",
+            "After transmission, Orovi cannot inspect or access the provider’s internal copies, logs, training systems, or downstream processing. Orovi cannot directly erase those copies or guarantee their retention, security, recovery, or deletion. We may still hold and access the copies saved in Orovi’s own systems for the purposes described in this policy. Sending data to a provider does not mean Orovi loses access to its own stored records.",
+            "API and model providers may retain your inputs and outputs and use them to train, fine-tune, evaluate, or improve models where their terms, account settings, and applicable law permit. Provider practices differ; some prohibit training or offer retention controls. Orovi does not promise that every provider avoids training or offers zero retention. Review the selected provider’s policies and settings before sending sensitive journal entries, chats, or other information.",
+            "If you save a personal API key, Orovi encrypts it on the backend, uses it for your requested AI chat, summaries, and assistant plans, and excludes it from personal-data exports. Your provider bills usage and applies its own limits. Removing the saved key does not revoke it at the provider or delete provider-held data. Memory controls affect saved context; they do not make AI processing local or erase existing conversation history."
+          ],
+          "items": []
+        },
+        {
+          "title": "5. Recipients and disclosures",
+          "paragraphs": [
+            "Information is shared as necessary with hosting, database, authentication, email, support, and AI providers that deliver the features you use. The code supports Supabase for authentication/cloud storage, a configured SMTP email service, and a configured cloud AI provider. Optional integration providers receive information needed for the connection or an authorized action. The services used depend on the deployment. Contact Orovi for the provider details applicable to your account.",
+            "When enabled, Google or Apple sign-in uses the selected provider and Supabase to authenticate your account. Optional Google or Microsoft calendar connections request read-only calendar access. Orovi stores encrypted access and refresh tokens on its backend and imports event titles, descriptions, locations, and times when you choose Sync now. Disconnect removes the stored connection and imported events; Google access is revoked when the provider accepts the request. Microsoft consent must also be removed in your Microsoft account. Provider availability depends on configuration.",
+            "Authorized operator personnel may access information for support, security, or maintenance when needed. Information may also be disclosed to comply with lawful requests, protect rights or safety, or in a business transfer subject to applicable law and appropriate notice. The reviewed application does not implement a data-sale program or cross-site advertising tracker. The possible future sale described below is separate from the processing necessary to provide requested services."
+          ],
+          "items": []
+        },
+        {
+          "title": "5A. Possible sale, including personal journals and chats",
+          "paragraphs": [
+            "Orovi may sell user data in the future. This possibility includes identifiable account and profile information, personal journal entries, AI conversations, tasks, goals, habits, reading notes, calendar and focus activity, attachments, and other workspace content; it is not limited to anonymous statistics. Journals and chats may contain highly sensitive personal information. This release does not implement a user-data sale program, and this notice does not state that a sale is currently occurring.",
+            "Before beginning any such sale, Orovi will explain the specific data, purposes, recipient categories, and available choices, obtain any permission required for sensitive data or other protected information, and honor applicable opt-out and deletion rights. Agreement to these Terms or acknowledgement of this Privacy Policy is not, by itself, consent to sell personal or sensitive information. You can record a do-not-sell-or-share preference in Privacy settings or contact orovilife@gmail.com. A preference allowing possible sales does not itself authorize a sale. Changes will not retroactively override the privacy commitments under which existing data was collected."
+          ],
+          "items": []
+        },
+        {
+          "title": "6. Storage, international transfers, and security",
+          "paragraphs": [
+            "Workspace storage follows the backend deployment and may include a local database/cache and cloud storage. A local database does not make cloud AI local. Per-category storage relocation is not currently supported. Browser storage can contain authentication tokens and cached content; use a trusted device and sign out on shared devices.",
+            "Providers may process information outside your country. Contact Orovi for information about provider locations and any transfer safeguards applicable to your account. Authentication and access controls are implemented, but security depends on deployment and operations. No system can guarantee absolute security; do not submit secrets or sensitive information that you are not authorized to share."
+          ],
+          "items": []
+        },
+        {
+          "title": "7. Retention and deletion",
+          "paragraphs": [
+            "Workspace data is kept to provide the service until you delete supported records, close your account through an operator request, or the data is no longer needed. Waitlist records are kept while needed to manage requested access, referral entitlements, and signup communications, unless you request removal sooner. Operational logs, support records, and legally required records must have deployment-specific retention limits. Support-payment records may be retained as required for accounting, tax obligations, and dispute handling.",
+            "The code does not verify a production backup deletion schedule. We therefore do not promise deletion from all backups or providers within thirty days. Necessary records may remain for legal obligations, security, or resolving disputes; provider copies and backups require separate lifecycle controls. See the Data Retention and Account Deletion policies for current limits."
+          ],
+          "items": []
+        },
+        {
+          "title": "8. Choices and privacy requests",
+          "paragraphs": [
+            "Supported settings allow you to review memories, manage AI context preferences, export supported workspace categories as JSON, and delete supported data. An export is not guaranteed to include every account, authentication, support, waitlist, or provider record. Contact the operator for account closure, waitlist removal, correction, or additional access/export requests.",
+            "Depending on your location and applicable law, rights may include access, correction, deletion, portability, objection, restriction, consent withdrawal, and a complaint to the competent regulator. Verification may be needed to protect your account. We will assess requests and respond within applicable legal deadlines; rights may have lawful exceptions. You can decline optional AI or integrations by not using them. A waitlist signup requests early-access communication; unrelated marketing requires a separate choice where required. Ask to stop waitlist emails using the contact above or by replying to a signup email. Withdrawal does not affect processing already lawfully carried out."
+          ],
+          "items": []
+        },
+        {
+          "title": "9. Children, sensitive content, and automated decisions",
+          "paragraphs": [
+            "Orovi is an adult service and is not intended for people under eighteen. Contact the operator if you believe a child submitted information so the submission can be reviewed and removed where appropriate. Avoid submitting sensitive health information, biometric identifiers, payment-card details, or information about others unless a supported feature and the applicable permissions allow it. AI suggestions are advisory; they are not intended to decide legal eligibility, employment, credit, or other similarly significant matters."
+          ],
+          "items": []
+        },
+        {
+          "title": "10. Changes and contact",
+          "paragraphs": [
+            "This policy is effective October 1, 2026. Material changes to a published notice require appropriate notice before new uses begin, and consent where required. Contact orovilife@gmail.com for privacy requests."
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "cookie-policy",
+      "title": "Cookie and Device Storage Policy",
+      "summary": "How Orovi uses browser storage, sessions, caches, and service-provider cookies.",
+      "sections": [
+        {
+          "title": "1. Browser storage",
+          "paragraphs": [
+            "The web app uses localStorage for hub authentication tokens, a cached account identity, Supabase access and refresh tokens, and preferences such as appearance and workspace state. Some features also keep recent activity or voice history on the device. This is persistent browser storage, not merely a short-lived session cookie."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Cookies and third-party features",
+          "paragraphs": [
+            "Orovi and its hosting or authentication providers may use cookies or equivalent storage needed to deliver a requested feature or protect the service. The reviewed app code does not include advertising cookies or a cross-site advertising tracker. Production hosting, embedded content, and connected services must be checked separately before making broader tracking claims."
+          ],
+          "items": []
+        },
+        {
+          "title": "3. Duration and controls",
+          "paragraphs": [
+            "Authentication tokens have their own expiration and refresh behavior. Other local records remain until the app removes them or you clear site data. Signing out removes the session records managed by Orovi but does not guarantee removal of every cached preference or provider cookie. Clear cookies and site storage in your browser, or application data through your operating system, to remove device copies. This may sign you out, reset preferences, or lose unsynchronized changes."
+          ],
+          "items": []
+        },
+        {
+          "title": "4. Optional storage and consent",
+          "paragraphs": [
+            "Storage strictly necessary for a requested service is treated separately from optional analytics, advertising, or other non-essential purposes. Such optional technologies must not be enabled until any required informed choice or consent is implemented. A banner by itself does not establish compliance. See the Privacy Policy for purposes, recipients, and privacy requests."
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "ai-transparency-policy",
+      "title": "AI Transparency Policy",
+      "summary": "Cloud processing, saved context, memory controls, and the limits of AI suggestions.",
+      "sections": [
+        {
+          "title": "1. Processing and providers",
+          "paragraphs": [
+            "Orovi generates AI replies through the configured cloud provider. Prompts, conversation history, and permitted workspace context may leave your device and backend. OpenRouter-compatible routing can involve both a gateway and an underlying model provider. A local storage setting is not a local AI mode. Contact Orovi for details about the providers, models, and data settings used for your account.",
+            "After transmission, Orovi cannot inspect or access the provider’s internal copies, logs, training systems, or downstream processing. Orovi cannot directly erase those copies or guarantee their retention, security, recovery, or deletion. We may still hold and access the copies saved in Orovi’s own systems for the purposes described in this policy. Sending data to a provider does not mean Orovi loses access to its own stored records.",
+            "API and model providers may retain your inputs and outputs and use them to train, fine-tune, evaluate, or improve models where their terms, account settings, and applicable law permit. Provider practices differ; some prohibit training or offer retention controls. Orovi does not promise that every provider avoids training or offers zero retention. Review the selected provider’s policies and settings before sending sensitive journal entries, chats, or other information."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Context and memory",
+          "paragraphs": [
+            "The assistant may use conversation messages, saved memories, and relevant workspace content according to the feature and implemented preferences. Memories are separate records used to personalize responses. Memory controls do not automatically delete stored conversations, prior exports, or copies already transmitted to providers."
+          ],
+          "items": []
+        },
+        {
+          "title": "3. Controls and limitations",
+          "paragraphs": [
+            "Use Privacy settings and the Trust & Privacy Center to inspect, edit, delete, export, or disable supported memories. Availability differs by feature and deployment. Private and temporary conversation settings do not promise that a cloud provider keeps no records. Per-category storage relocation is unavailable in this release. To avoid cloud AI transmission, do not submit AI requests."
+          ],
+          "items": []
+        },
+        {
+          "title": "4. Accuracy, sensitive use, and actions",
+          "paragraphs": [
+            "Generated output may be fabricated, biased, incomplete, or outdated. Review it against reliable sources and confirm changes before allowing actions in connected services. Do not use Orovi as an emergency service, a medical or mental-health provider, or a substitute for legal or financial advice. Do not submit confidential information or other people’s data without authority."
+          ],
+          "items": []
+        },
+        {
+          "title": "5. Provider retention, training, and complaints",
+          "paragraphs": [
+            "Provider retention and training rules depend on the actual gateway, model, configuration, and contract. Orovi does not guarantee no training or zero retention. Report harmful output or privacy concerns using the contact above. The Privacy Policy explains data handling and requests.",
+            "After transmission, Orovi cannot inspect or access the provider’s internal copies, logs, training systems, or downstream processing. Orovi cannot directly erase those copies or guarantee their retention, security, recovery, or deletion. We may still hold and access the copies saved in Orovi’s own systems for the purposes described in this policy. Sending data to a provider does not mean Orovi loses access to its own stored records.",
+            "API and model providers may retain your inputs and outputs and use them to train, fine-tune, evaluate, or improve models where their terms, account settings, and applicable law permit. Provider practices differ; some prohibit training or offer retention controls. Orovi does not promise that every provider avoids training or offers zero retention. Review the selected provider’s policies and settings before sending sensitive journal entries, chats, or other information."
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "acceptable-use-policy",
+      "title": "Acceptable Use Policy",
+      "summary": "Rules for lawful use, respectful conduct, and protecting accounts and connected services.",
+      "sections": [
+        {
+          "title": "1. Permitted use",
+          "paragraphs": [
+            "Use Orovi for lawful personal productivity, reflection, planning, and other supported purposes, subject to the Terms of Service and applicable licenses."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Prohibited use",
+          "paragraphs": [
+            "You must not:"
+          ],
+          "items": [
+            "Access another person’s information or account without permission, bypass authentication or security restrictions, or steal credentials.",
+            "Disrupt the service, introduce malicious code, abuse automated requests, or exploit vulnerabilities outside an authorized testing arrangement.",
+            "Use the service for fraud, unlawful surveillance, harassment, exploitation, threats, or other illegal conduct.",
+            "Upload or disclose material that infringes intellectual property, privacy, confidentiality, or other rights.",
+            "Use integrations to send unauthorized messages, publish without authority, or obtain data beyond the permissions granted.",
+            "Present AI output as verified professional advice or use it to make unlawful or discriminatory decisions."
+          ]
+        },
+        {
+          "title": "3. Enforcement and reporting",
+          "paragraphs": [
+            "The operator may investigate misuse and restrict or suspend access proportionately to protect the service, users, or comply with law. Where lawful and practical, notice and an opportunity to respond will be provided. Report abuse or suspected security issues using the contact above; do not include unnecessary sensitive data in a report."
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "data-retention-policy",
+      "title": "Data Retention Policy",
+      "summary": "Current retention criteria and the limits of deletion across devices and providers.",
+      "sections": [
+        {
+          "title": "1. Workspace and account records",
+          "paragraphs": [
+            "Workspace records are kept while needed to provide your account and the features you use, until supported deletion or account closure, subject to legal exceptions. Authentication identities, device registrations, integration tokens, support records, waitlist records, and provider records are separate from workspace categories and may require an operator request."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Category-specific criteria",
+          "paragraphs": [
+            "Retention must be limited to the stated purpose."
+          ],
+          "items": [
+            "Workspace content and memories: kept to provide the requested features until supported deletion, account closure, or no longer needed. Disabling memory does not itself erase prior memories.",
+            "Exports: generated export records may contain copies of workspace data. Delete those copies where supported and remove downloaded files separately.",
+            "Waitlist: kept while managing requested access, votes, referrals, and promotional entitlements; removal can be requested sooner.",
+            "Support and technical records: kept only as needed to resolve requests, maintain security, and meet legal requirements. Contact Orovi for retention details applicable to your account.",
+            "Device caches and voice history: governed by app/browser settings and enabled retention preferences; clearing browser/application data is a separate action.",
+            "Backups and provider records: governed by actual configured lifecycles and applicable legal requirements. Contact Orovi for the applicable retention details."
+          ]
+        },
+        {
+          "title": "3. Deletion limits",
+          "paragraphs": [
+            "Supported data deletion removes the selected records through the backend and cleans related local cache/outbox rows handled by that endpoint. It is not a promise to erase every related record, all other devices, backups, independent provider copies, or authentication identities. Signed-out or offline devices and downloaded exports need separate attention. Deletion timing varies across systems; Orovi does not promise erasure everywhere within thirty days."
+          ],
+          "items": []
+        },
+        {
+          "title": "4. Exceptions and operational requirements",
+          "paragraphs": [
+            "A limited amount of information may be retained where required for legal obligations, preventing abuse, establishing or defending claims, or resolving disputes. Contact Orovi for information about retained records, the reason for retention, and applicable deletion timing."
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "slug": "account-deletion-policy",
+      "title": "Account Deletion Policy",
+      "summary": "How to delete supported workspace data and request full account closure.",
+      "sections": [
+        {
+          "title": "1. Export first",
+          "paragraphs": [
+            "Use the Trust & Privacy Center export controls to download supported workspace data as JSON before deletion. Confirm that the export contains what you need. A workspace export is not a verified complete copy of authentication, integration, support, waitlist, or third-party records."
+          ],
+          "items": []
+        },
+        {
+          "title": "2. Supported workspace deletion",
+          "paragraphs": [
+            "The Delete tab offers confirmed deletion of supported categories such as memories, journals, conversations, and tasks through the privacy backend. These operations are destructive. Wait for the request to succeed; an error means deletion was not confirmed, and some records may already have been removed before the error. Review the remaining data or request help.",
+            "Deleting an individual task moves it to Deleted tasks and preserves its saved details for recovery. Erasing the tasks category or all workspace data through the Privacy controls permanently removes those recoverable tasks as well. Personal API keys are excluded from exports and are removed when you remove the saved key or erase all workspace data. Separate provider copies and backups may remain subject to their own handling and lawful retention."
+          ],
+          "items": []
+        },
+        {
+          "title": "3. Full account closure",
+          "paragraphs": [
+            "A complete automated account-closure flow is not implemented in this release. Deleting workspace categories does not delete your authentication identity or guarantee removal of device registrations and integration tokens. Request full account closure using the contact above. The operator must verify identity, remove associated records and authentication access, revoke applicable integration credentials, and confirm completion. No interface should report account closure before those steps are complete."
+          ],
+          "items": []
+        },
+        {
+          "title": "4. Separate copies and exceptions",
+          "paragraphs": [
+            "Backups, legal/security records, provider data, other device caches, and downloaded exports may need separate cleanup or lawful retention. Disconnect integrations in the original service when needed and remove your downloaded copies and local site/application data. Backup deletion follows the applicable backup lifecycle; Orovi does not promise erasure everywhere within thirty days. See the Data Retention Policy."
+          ],
+          "items": []
+        },
+        {
+          "title": "5. Waitlist and privacy requests",
+          "paragraphs": [
+            "An account is not required to request waitlist removal or exercise applicable privacy rights. Include the email used for signup and the type of request; do not send your password. The operator may ask for proportionate verification and must respond within applicable legal deadlines."
+          ],
+          "items": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": { "root": "web", "framework": "nextjs", "buildCommand": "npm run build", "installCommand": "npm ci", "bindings": [{ "type": "service", "service": "hub", "format": "url", "env": "HUB_INTERNAL_URL" }] },
+    "hub": { "root": "hub", "framework": "fastapi", "entrypoint": "server:app" }
+  },
+  "rewrites": [
+    { "source": "/api/v1/:path*", "destination": { "service": "hub" } },
+    { "source": "/health", "destination": { "service": "hub" } },
+    { "source": "/health/live", "destination": { "service": "hub" } },
+    { "source": "/health/readiness", "destination": { "service": "hub" } },
+    { "source": "/", "destination": { "service": "web" } },
+    { "source": "/:path*", "destination": { "service": "web" } }
+  ]
+}

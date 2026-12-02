@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Orovi">
+  <path d="M300 700 L500 370 L585 505 L720 300" fill="none" stroke="#141414" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="585" cy="505" r="34" fill="#5DCAA5"/>
+</svg>

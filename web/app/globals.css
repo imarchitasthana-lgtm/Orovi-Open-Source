@@ -1,0 +1,836 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Orovi application styles and theme aliases.
+ *
+ * Application styles: DESIGN.md. Generated palette: tokens.generated.css
+ *
+ * Principles (see DESIGN.md §"The premium formula"):
+ *   1. 80% calm interface — neutral surfaces, generous spacing, no noise.
+ *   2. 15% personality — warm ivory type, editorial rhythm.
+ *   3. 5% magic — the single sage accent, used as a *signal*, never wallpaper.
+ *
+ * Every visual fact below is a token. Tailwind classes resolve to these
+ * variables at runtime, so a theme change is a `:root { --…: … }` line —
+ * never a search-and-replace across components.
+ */
+
+:root,
+[data-theme="dark"] {
+  /* ─────────────────────────────────────────────────────────────────
+   * Surfaces — deep green stack (luminance step, not shadow)
+   * ───────────────────────────────────────────────────────────────── */
+  --bg-deep: var(--color-bg-deep);
+  --bg-base: var(--color-bg-base);
+  --bg-surface: var(--color-bg-surface);
+  --bg-elevated: var(--color-bg-elevated);
+  --bg-hover: var(--color-bg-hover);
+  --bg-input: var(--color-bg-input);
+
+  /* Background / Foreground (Tailwind's expected names) */
+  --background: var(--color-bg-base);
+  --foreground: var(--color-text-primary);
+
+  /* Card / Popover */
+  --card: var(--color-bg-elevated);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-elevated);
+  --popover-foreground: var(--color-text-primary);
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Borders — green gray, never pure black
+   * ───────────────────────────────────────────────────────────────── */
+  --border-subtle: var(--color-border-subtle);
+  --border-default: var(--color-border-default);
+  --border-strong: var(--color-border-strong);
+  --border-accent: var(--color-border-accent);
+
+  --border: var(--color-border-default);
+  --input: var(--color-border-strong);
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Text — warm ivory hierarchy (never pure white)
+   * ───────────────────────────────────────────────────────────────── */
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-disabled: var(--color-text-disabled);
+  --text-on-accent: var(--color-text-on-accent);
+
+  --muted: var(--color-bg-hover);
+  --muted-foreground: var(--color-text-secondary);
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Accent — ONE teal signal. Signal, not wallpaper.
+   * ───────────────────────────────────────────────────────────────── */
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-active: var(--color-accent-active);
+  --accent-light: var(--color-accent-light);       /* the "living teal" highlight */
+  --accent-glow: var(--color-accent-glow);
+  --accent-subtle: var(--color-accent-subtle);
+  --accent-strong: var(--color-accent-strong);
+
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-text-on-accent);
+  --accent-foreground: var(--color-text-on-accent);
+  --ring: var(--color-accent);
+  --focus: var(--color-accent);
+  --focus-foreground: var(--color-text-on-accent);
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Semantic — muted, never contaminating the brand palette
+   * ───────────────────────────────────────────────────────────────── */
+  --destructive: var(--color-error);
+  --destructive-foreground: #1B0F0F;
+  --destructive-hover: #C46666;
+  --destructive-active: #AE5757;
+
+  --success: var(--color-success);
+  --success-foreground: #06170F;
+
+  --warning: var(--color-warning);
+  --warning-foreground: #1C1607;
+
+  --error: var(--color-error);
+  --error-bg: var(--color-error-bg);
+  --info: var(--color-info);
+  --info-bg: var(--color-info-bg);
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Radius — 8 / 12 / 16 / 20
+   * ───────────────────────────────────────────────────────────────── */
+  --radius: 0.75rem;       /* 12px — buttons, inputs */
+  --radius-sm: 0.5rem;     /* 8px */
+  --radius-lg: 1rem;       /* 16px — cards */
+  --radius-xl: 1.25rem;    /* 20px */
+  --radius-full: 9999px;
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Elevation — subtle. Big black shadows read as cheap.
+   * ───────────────────────────────────────────────────────────────── */
+  --shadow-subtle: 0 0 0 1px var(--border-subtle);
+  --shadow-card: 0 8px 30px rgba(0,0,0,0.18);
+  --shadow-elevated: 0 12px 36px rgba(0,0,0,0.24);
+  --shadow-modal: 0 24px 48px -12px rgba(0,0,0,0.40);
+  --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--accent);
+
+  /* Legacy shadow names for compatibility */
+  --shadow-1: var(--shadow-subtle);
+  --shadow-2: var(--shadow-card);
+  --shadow-3: var(--shadow-elevated);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Light mode — warm ivory, editorial, NOT generic SaaS white
+ * ───────────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+
+  --background: var(--color-bg-base);
+  --foreground: var(--color-text-primary);
+
+  --card: var(--color-bg-elevated);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-elevated);
+  --popover-foreground: var(--color-text-primary);
+
+  --border-subtle: var(--color-border-subtle);
+  --border-default: var(--color-border-default);
+  --border-strong: var(--color-border-strong);
+  --border-accent: var(--color-border-accent);
+  --border: var(--color-border-default);
+  --input: var(--color-border-strong);
+
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-disabled: var(--color-text-disabled);
+  --text-on-accent: var(--color-text-on-accent);
+
+  --muted: var(--color-bg-hover);
+  --muted-foreground: var(--color-text-secondary);
+
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-active: var(--color-accent-active);
+  --accent-light: var(--color-accent-light);
+  --accent-glow: var(--color-accent-glow);
+  --accent-subtle: var(--color-accent-subtle);
+  --accent-strong: var(--color-accent-strong);
+
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-text-on-accent);
+  --accent-foreground: var(--color-text-on-accent);
+  --ring: var(--color-accent);
+  --focus: var(--color-accent);
+  --focus-foreground: var(--color-text-on-accent);
+
+  --destructive: var(--color-error);
+  --destructive-foreground: #FFFFFF;
+  --destructive-hover: #A04B4B;
+  --destructive-active: #8C4040;
+
+  --success: var(--color-success);
+  --success-foreground: #FFFFFF;
+  --warning: var(--color-warning);
+  --warning-foreground: #FFFFFF;
+  --error: var(--color-error);
+  --error-bg: var(--color-error-bg);
+  --info: var(--color-info);
+  --info-bg: var(--color-info-bg);
+
+  --shadow-subtle: 0 0 0 1px var(--border-subtle);
+  --shadow-card: 0 6px 24px rgba(23,32,28,0.06);
+  --shadow-elevated: 0 10px 30px rgba(23,32,28,0.09);
+  --shadow-modal: 0 24px 48px -12px rgba(23,32,28,0.18);
+  --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--accent);
+
+  --shadow-1: var(--shadow-subtle);
+  --shadow-2: var(--shadow-card);
+  --shadow-3: var(--shadow-elevated);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Base layer — Global font features, selection, scrollbar
+ * ───────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  /* Selection uses accent */
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+
+  /* Focus visible — the glow ring */
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  /* Scrollbar — subtle, on-brand */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Component classes — Plain CSS (no @apply) for build compatibility
+ * ───────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Buttons — primary is the ONE teal action per view */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                box-shadow 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    background-color: var(--accent);
+    color: var(--text-on-accent);
+  }
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+  }
+  .btn-primary:active {
+    background-color: var(--accent-active);
+  }
+  .btn-primary:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+  .btn-primary:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                border-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+  }
+  .btn-secondary:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+  .btn-secondary:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-tertiary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    background-color: transparent;
+    color: var(--text-secondary);
+  }
+  .btn-tertiary:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .btn-tertiary:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+  .btn-tertiary:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+  .btn-danger:hover {
+    background-color: var(--destructive-hover);
+  }
+  .btn-danger:active {
+    background-color: var(--destructive-active);
+  }
+  .btn-danger:focus-visible {
+    box-shadow: var(--shadow-focus);
+  }
+  .btn-danger:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Inputs */
+  .input {
+    width: 100%;
+    border-radius: var(--radius);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    transition: border-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                box-shadow 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+  .input::placeholder {
+    color: var(--text-muted);
+  }
+  .input:focus-visible {
+    outline: none;
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-focus);
+  }
+  .input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .input-error {
+    border-color: var(--destructive);
+  }
+  .input-error:focus-visible {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--destructive);
+  }
+
+  /* Cards — 16px radius, 1px border, subtle shadow. No glow, no gradient. */
+  .card {
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-card);
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                border-color 150ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                box-shadow 150ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+  .card:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .card-interactive {
+    cursor: pointer;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    background-color: var(--accent);
+    color: var(--text-on-accent);
+  }
+
+  .badge-muted {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    background-color: var(--bg-hover);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .badge-success {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    background-color: var(--accent-subtle);
+    color: var(--success);
+  }
+
+  .badge-error {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    background-color: var(--error-bg);
+    color: var(--destructive);
+  }
+
+  /* Navigation — active is a tint, never a giant coloured pill */
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+  .nav-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .nav-link-active {
+    background-color: var(--accent-subtle);
+    color: var(--accent-light);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    height: 100%;
+    border-right: 1px solid var(--border-subtle);
+    background-color: var(--color-bg-surface);
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+                color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+  }
+  .sidebar-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .sidebar-item-active {
+    background-color: var(--accent-subtle);
+    color: var(--accent-light);
+  }
+
+  /* Toast */
+  .toast {
+    border-radius: var(--radius);
+    padding: 1rem;
+    font-size: 0.875rem;
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .toast-success {
+    border-left: 3px solid var(--success);
+  }
+
+  .toast-error {
+    border-left: 3px solid var(--destructive);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Ambient utilities — depth without borders
+ * ───────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* The "Living Teal" — Orovi's one signature effect.
+   * A very low-opacity teal bloom. Reserved for AI presence, progress
+   * moments, insights, and successful actions. NOT every card. */
+  .living-teal {
+    background-image: radial-gradient(
+      circle at 50% 0%,
+      rgba(93, 202, 165, 0.10),
+      transparent 45%
+    );
+  }
+
+  .bg-atmosphere-warm {
+    background-image: radial-gradient(
+      ellipse at top,
+      rgba(231, 200, 115, 0.10),
+      transparent 60%
+    );
+  }
+
+  .bg-atmosphere-cool {
+    background-image: radial-gradient(
+      ellipse at top,
+      rgba(93, 202, 165, 0.12),
+      transparent 60%
+    );
+  }
+
+  /* Single-accent aurora — no second colour, ever. */
+  .bg-aurora {
+    background-image:
+      radial-gradient(60% 60% at 20% 10%, rgba(93,202,165,0.12), transparent 70%),
+      radial-gradient(50% 50% at 80% 0%, rgba(159,225,203,0.08), transparent 70%),
+      radial-gradient(70% 70% at 50% 100%, rgba(93,202,165,0.06), transparent 70%);
+  }
+
+  /* Premium surface — faint inner highlight, no glow */
+  .surface-premium {
+    background:
+      linear-gradient(180deg, rgba(244,241,234,0.03), transparent),
+      var(--bg-elevated);
+    box-shadow:
+      var(--shadow-card),
+      inset 0 1px 0 0 rgba(244,241,234,0.03);
+  }
+
+  /* Premium surface with the subtle teal presence — use sparingly */
+  .surface-premium-glow {
+    background:
+      linear-gradient(180deg, rgba(244,241,234,0.03), transparent),
+      var(--bg-elevated);
+    box-shadow:
+      var(--shadow-elevated),
+      inset 0 1px 0 0 rgba(159,225,203,0.05),
+      0 0 0 1px var(--accent-glow);
+  }
+
+  .ring-premium {
+    box-shadow:
+      var(--shadow-subtle),
+      inset 0 0 0 1px rgba(244,241,234,0.03);
+  }
+
+  /* Orovi presence — a very slow float. Alive, never bouncing. */
+  .orovi-presence {
+    animation: orovi-float 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Skeleton shimmer */
+  .shimmer {
+    background:
+      linear-gradient(
+        90deg,
+        var(--bg-hover) 0%,
+        var(--accent-subtle) 50%,
+        var(--bg-hover) 100%
+      );
+    background-size: 200% 100%;
+    animation: orovi-shimmer 1500ms ease-in-out infinite;
+  }
+}
+
+@keyframes orovi-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes orovi-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Typography utilities — hierarchy from scale + spacing, not weight
+ * ───────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-display-xl {
+    font-size: 4.5rem;
+    font-weight: 600;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-display-lg {
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-display {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-h1 {
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-h2 {
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-body {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-body-sm {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-caption {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv01", "ss01", "liga";
+  }
+
+  .text-mono {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-family: var(--font-mono);
+  }
+
+  .text-mono-sm {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-family: var(--font-mono);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Reduced motion — Respect user preference
+ * ───────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Public account pages: neutral surfaces make the form the focal point.
+   Scoped tokens preserve the workspace's existing appearance preference. */
+.orovi-auth {
+  --background: #121716;
+  --foreground: #f6f3ec;
+  --card: #1b2220;
+  --card-foreground: #f6f3ec;
+  --muted-foreground: #b4bcb5;
+  --border: #3d4942;
+  --primary: #bfd8ba;
+  --primary-foreground: #18251d;
+  --ring: #bfd8ba;
+  background-image: radial-gradient(ellipse at 15% 10%, #25372a 0, transparent 55%);
+}
+.orovi-auth-form {
+  --background: #ffffff;
+  --foreground: #202823;
+  --card: #f8f7f2;
+  --card-foreground: #202823;
+  --muted: #e9eee8;
+  --muted-foreground: #59665d;
+  --border: #d5ddd4;
+  --input: #7a897b;
+  --primary: #315a42;
+  --primary-foreground: #ffffff;
+  --ring: #315a42;
+  --accent: #e7eee3;
+  --accent-foreground: #202823;
+  --info: #315a42;
+  --success: #315a42;
+  --destructive: #aa3030;
+  color-scheme: light;
+}
+.orovi-auth-form > [data-variant] {
+  background: var(--card);
+  box-shadow: 0 24px 80px #00000030;
+}
+.orovi-auth-form input {
+  background: #ffffff;
+  color: var(--foreground);
+}
+
+/* Landing and app previews share the same surface hierarchy and accents. */
+.orovi-landing {
+  --background: #f3f0e7;
+  --foreground: #232c26;
+  --card: #eae8de;
+  --card-foreground: #232c26;
+  --muted-foreground: #59655c;
+  --border: #c8cec1;
+  --primary: #345744;
+  --primary-foreground: #fffdf7;
+  --ring: #345744;
+  color-scheme: light;
+}
+.landing-headline { font-family: Georgia, "Times New Roman", ui-serif, serif; font-weight: 400; }
+.landing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  border-radius: .6rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: .875rem;
+  font-weight: 600;
+  transition: filter 150ms ease;
+}
+.landing-button:hover { filter: brightness(1.12); }
+.landing-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.orovi-workspace-example {
+  --background: #121716;
+  --foreground: #f6f3ec;
+  --card: #222b26;
+  --card-foreground: #f6f3ec;
+  --muted: #2b3730;
+  --muted-foreground: #b4bcb5;
+  --border: #3d4942;
+  --primary: #bfd8ba;
+  --primary-foreground: #121716;
+  box-shadow: 0 20px 50px #18251d16;
+  color-scheme: dark;
+}

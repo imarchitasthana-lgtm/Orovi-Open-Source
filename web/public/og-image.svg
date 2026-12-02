@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Orovi — A calmer way to move forward">
+  <!-- Warm cream background -->
+  <rect width="1200" height="630" fill="#F7F3EC"/>
+  <!-- Soft sage glow behind the mark -->
+  <circle cx="600" cy="270" r="260" fill="#5DCAA5" opacity="0.10"/>
+  <!-- Brand mark: the hand-drawn sweep + teal dot -->
+  <path d="M430 330 L540 180 L585 250 L690 140" fill="none" stroke="#141414" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="585" cy="250" r="14" fill="#5DCAA5"/>
+  <!-- Wordmark -->
+  <text x="600" y="440" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="64" font-weight="600" fill="#141414" letter-spacing="1">Orovi</text>
+  <!-- Tagline -->
+  <text x="600" y="500" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" fill="#4A4A4A" letter-spacing="0.5">A calmer way to move forward.</text>
+</svg>

@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orovi-hub"
+version = "1.2.0"
+description = "orovi hub — FastAPI backend for the Orovi personal operating system."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.13.0",
+    "pydantic-settings>=2.2.0",
+    "structlog>=24.1.0",
+    "httpx>=0.27.0",
+    # Security: PyJWT for token handling, cryptography for ES256 key operations
+    "PyJWT>=2.0.0",
+    "cryptography>=44.0.0",
+    "pydantic>=2.7.0",
+    # Postgres driver for Alembic. The hub talks to Supabase over
+    # PostgREST (httpx) at runtime, but migrating Postgres needs a real
+    # DBAPI driver — without this declared, a clean install could not
+    # reach Postgres at all and migrations silently fell back to SQLite
+    # (docs/OROVI-AUDIT.md C-1).
+    "psycopg2-binary>=2.9.9",
+    # Calendar integrations
+    "caldav>=1.3.0",
+    "icalendar>=5.0.0",
+    # Observability
+    "prometheus-client>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "types-PyJWT",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = []
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+asyncio_mode = "auto"

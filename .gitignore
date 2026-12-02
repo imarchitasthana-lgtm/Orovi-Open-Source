@@ -1,0 +1,96 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node / Web
+node_modules/
+.next/
+.nuxt/
+dist/
+*.local
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+.pub-cache/
+pubspec.lock
+
+# iOS / Xcode
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.ipa
+*.dSYM.zip
+
+# Android
+*.apk
+*.aab
+.gradle/
+local.properties
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Orovi local data
+data/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+uploads/
+
+# Secrets
+*.pem
+*.key
+credentials.json
+service-account.json
+
+# SQLite
+*.db-wal
+*.db-shm
+
+# Freebuff
+.freebuff/
+
+# Tauri desktop build
+desktop/src-tauri/target/
+desktop/node_modules/
+.vercel
+.env*
+
+# Generated desktop shell assets
+desktop/shell-dist/
+
+# Public-release hygiene
+footage/
+web/output/
+.playwright-cli/
+*-backup
+profiles.local.json
+victim-fixture.local.json

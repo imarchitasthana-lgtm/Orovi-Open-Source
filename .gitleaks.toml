@@ -1,0 +1,14 @@
+title = "Orovi gitleaks configuration"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Local-development Supabase demo values"
+paths = ['''hub/supabase/config\.toml''']
+
+[[allowlists]]
+description = "Synthetic and published RFC test vectors only"
+paths = [
+  '''hub/tests/unit/test_check_social_keys\.py''',
+  '''hub/tests/unit/test_sync_engine\.py''',
+  '''hub/tests/unit/test_x_oauth_signature\.py''',
+]

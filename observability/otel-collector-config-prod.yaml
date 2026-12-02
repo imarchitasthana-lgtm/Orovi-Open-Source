@@ -1,0 +1,57 @@
+# OpenTelemetry Collector Configuration (Production)
+# Sends to hosted observability backend (Grafana Cloud, Datadog, Honeycomb, etc.)
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 10s
+    send_batch_size: 5000
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 1000
+  resource:
+    attributes:
+      - key: deployment.environment
+        value: "production"
+        action: upsert
+      - key: service.namespace
+        value: "orovi"
+        action: upsert
+  filter:
+    error_mode: ignore
+    metrics:
+      metric:
+        - name: 'go_*'
+        - name: 'process_*'
+
+exporters:
+  prometheus:
+    endpoint: "0.0.0.0:8888"
+    namespace: "orovi"
+  otlphttp:
+    endpoint: "${OTEL_EXPORTER_OTLP_ENDPOINT}"
+    headers:
+      Authorization: "Bearer ${OTEL_EXPORTER_OTLP_HEADERS_AUTH}"
+    compression: gzip
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch, resource, filter]
+      exporters: [otlphttp]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch, resource, filter]
+      exporters: [prometheus, otlphttp]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch, resource]
+      exporters: [otlphttp]

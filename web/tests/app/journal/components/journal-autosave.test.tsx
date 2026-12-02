@@ -1,0 +1,33 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { Wrapper } from "@/tests/wrapper";
+import type { JournalEntry } from "@/lib/api/journal";
+const { save } = vi.hoisted(() => ({ save: vi.fn() }));
+vi.mock("@/hooks/use-journal", () => ({ useSaveJournal: () => ({ mutate: save }) }));
+vi.mock("@/app/(app)/journal/components/journal-history", () => ({ JournalHistory: () => null }));
+vi.mock("@/app/(app)/journal/components/journal-insights", () => ({ JournalInsights: () => null }));
+import { JournalWritingSurface } from "@/app/(app)/journal/components/journal-writing-surface";
+const entry = { id: "550e8400-e29b-41d4-a716-446655440000", content: "Original", revision_id: 3, entry_date: "2026-10-19", tags: [] } as unknown as JournalEntry;
+beforeEach(() => { vi.useFakeTimers(); save.mockReset(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); });
+it("keeps unsaved text when preview removes the textarea", () => {
+  render(<Wrapper><JournalWritingSurface entry={entry} /></Wrapper>);
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "My unsaved draft" } });
+  fireEvent.click(screen.getByRole("button", { name: /Show preview/i }));
+  act(() => vi.advanceTimersByTime(800));
+  expect(save.mock.calls[0]![0].content).toBe("My unsaved draft");
+  fireEvent.click(screen.getByRole("button", { name: /Hide preview/i }));
+  expect(screen.getByRole("textbox")).toHaveValue("My unsaved draft");
+});
+it("serializes saves and sends newer edits with the returned revision", () => {
+  render(<Wrapper><JournalWritingSurface entry={entry} /></Wrapper>);
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "First draft" } });
+  act(() => vi.advanceTimersByTime(800));
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "Newer draft" } });
+  act(() => vi.advanceTimersByTime(800));
+  expect(save).toHaveBeenCalledTimes(1);
+  act(() => save.mock.calls[0]![1].onSuccess({ revision_id: 4 }));
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(save.mock.calls[1]![0]).toEqual({ content: "Newer draft", revision_id: 4 });
+  expect(screen.getByRole("textbox")).toHaveValue("Newer draft");
+});

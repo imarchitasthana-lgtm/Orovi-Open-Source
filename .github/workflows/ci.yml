@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  hub:
+    uses: ./.github/workflows/hub-ci.yml
+  web:
+    uses: ./.github/workflows/web-ci.yml
+  token-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/test-build-tokens.py
+      - run: python scripts/check-token-drift.py
+  ci-gate:
+    runs-on: ubuntu-latest
+    needs: [hub, web, token-drift]
+    if: always()
+    steps:
+      - name: Require all checks to pass
+        env:
+          RESULTS: ${{ toJson(needs) }}
+        run: echo "$RESULTS" | jq -e 'all(.[]; .result == "success")'
